@@ -1,6 +1,8 @@
 packages:
   - apps/*
   - packages/*
+# Windows 本地数据库组件体积较大，给较慢的开发网络留足下载时间。
+fetchTimeout: 300000
 allowBuilds:
   esbuild: true
   '@nestjs/core': false
