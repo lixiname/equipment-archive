@@ -6,35 +6,32 @@
   <title>出货设备资料查询与配件追溯 · 立项说明</title>
   <style>
     * { box-sizing: border-box }
-    body { margin: 0; color: #202c34; background: #fff; font: 16px/1.75 "Microsoft YaHei", "PingFang SC", sans-serif }
-    main { max-width: 976px; padding: 36px 32px 48px; margin: auto }
-    p, h1, h2, ol, dl, dd { margin: 0 }
-    header { border-bottom: 1px solid #cad3d9; display: flex; justify-content: space-between; padding-bottom: 11px; font-size: 14px; color: #526774 }
-    h1 { margin: 22px 0 10px; font-size: 31px; line-height: 1.4 }
-    h2 { margin: 25px 0 8px; font-size: 21px; line-height: 1.5 }
-    .purpose { font-size: 18px; line-height: 1.8; text-wrap: balance }
-    table { border-collapse: collapse; width: 100%; table-layout: fixed; margin: 21px 0 9px; line-height: 1.6 }
-    th, td { text-align: left; vertical-align: top; padding: 12px 18px; border-bottom: 1px solid #d9e1e5 }
-    thead { background: #f2f5f6; color: #344f60; font-size: 15px }
-    thead th { padding-block: 8px }
-    thead th:first-child { width: 144px }
-    .note { font-size: 14px; color: #52636d }
-    ol { display: grid; grid-template-columns: 1fr 1.26fr 1fr; gap: 51px; padding: 14px 0 0; list-style: none }
-    li { position: relative; color: #304f60; line-height: 1.6; text-wrap: balance; word-break: keep-all; overflow-wrap: anywhere }
-    li + li::before { position: absolute; content: '→'; left: -39px; top: calc(50% - 19px); font-size: 22px; color: #647985 }
-    dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 22px }
+    body { margin: 0; color: #202c34; background: #fff; font: 16px/1.8 "Microsoft YaHei","PingFang SC",sans-serif }
+    main { max-width: 962px; padding: 32px 32px 54px; margin: auto }
+    h1, h2, h3, p, figure, dl, dd { margin: 0 }
+    header { border-bottom: 1px solid #cad3d9; display: flex; justify-content: space-between; padding-bottom: 11px; color: #526774; font-size: 14px }
+    h1 { margin: 20px 0 10px; font-size: 31px; line-height: 1.45 }
+    h2 { border-top: 1px solid #cad3d9; margin: 29px 0 13px; padding-top: 21px; font-size: 23px; line-height: 1.45 }
+    h3 { font-size: 18px; line-height: 1.6; margin: 20px 0 6px; color: #214a5a }
+    p + p { margin-top: 7px }
+    .lead { font-size: 18px; font-weight: 600; line-height: 1.75 }
+    .answer { padding-left: 14px; border-left: 3px solid #a8c0c9 }
+    .answer strong, dt { color: #214a5a }
+    aside { margin-top: 20px; color: #556571; font-size: 14px }
+    figure { margin: 16px 0 0; overflow-x: auto }
+    svg { width: 100%; min-width: 795px; height: auto; display: block }
+    dl { display: grid; grid-template-columns: max-content 1fr; gap: 7px 20px }
     dt { font-weight: 600 }
-    @media (max-width: 760px) {
-      main { padding: 22px 18px }
+    table { border-collapse: collapse; width: 100%; margin-top: 18px; line-height: 1.65 }
+    th, td { padding: 11px 16px; border-bottom: 1px solid #d9e1e5; text-align: left; vertical-align: top }
+    thead { background: #f1f5f6; font-size: 15px; color: #314e5d }
+    thead th:first-child { width: 110px }
+    @media(max-width:760px) {
+      main { padding: 20px 16px }
       h1 { font-size: 25px }
-      .purpose { font-size: 17px }
-      table, tbody, tr, td, th { display: block }
-      thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
-      tr { border-top: 1px solid #d9e1e5; padding: 12px 0 }
-      th, td { padding: 2px 0; border: 0 }
-      ol { display: block; padding: 8px 0 0 22px; list-style: decimal }
-      li + li::before { content: none }
-      dl { column-gap: 12px }
+      h2 { font-size: 21px }
+      th, td { padding: 8px }
+      thead th:first-child { width: 80px }
     }
   </style>
 </head>
@@ -42,44 +39,115 @@
   <main>
     <header><span>产品配置与设备档案管理系统</span><span>立项说明</span></header>
     <h1>出货设备资料查询与配件追溯</h1>
-    <p class="purpose">为每台出货设备保留一份可查询的出厂档案。销售可直接查到交付资料，节省与工厂反复沟通的时间。服务人员可在维修前核对配件变更情况，避免因备件不匹配而返工。</p>
-    <table aria-label="出货后常见问题与解决办法">
-      <thead>
-        <tr><th scope="col">业务场景</th><th scope="col">遇到的问题</th><th scope="col">本期如何解决</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <th scope="row">销售查资料</th>
-          <td>客户要去年那批设备的尺寸图。同型号后来改过尺寸，销售需要联系工厂找图、确认版本。</td>
-          <td>按客户、订单和型号查到当时采用的说明书、图纸和图片，销售可以直接答复客户。</td>
-        </tr>
-        <tr>
-          <th scope="row">服务查配件</th>
-          <td>同型号过滤机的轴封规格曾有变更。按现行规格选件，到了现场可能装不上。</td>
-          <td>服务人员按设备码查出厂配件清单，确认这台设备用的是哪种轴封，再准备备件。</td>
-        </tr>
-        <tr>
-          <th scope="row">工厂管档案</th>
-          <td>设备出厂时间一长，仅凭型号很难把图纸、配件和测试记录对应到具体设备。</td>
-          <td>每台设备关联原订单、图纸版本、实装配件和测试批次。后续变更不覆盖原档案。</td>
-        </tr>
-      </tbody>
-    </table>
-    <p class="note">档案记录设备出厂时的配置。交付后若换过件，还需结合维修记录或现场实物核实。</p>
-    <h2>出厂档案怎么建立</h2>
-    <p>0.5 期已用钉钉多维表格按订单收集研发、生产、测试和入库资料。本期在此基础上，把已有资料与每台出厂设备对应起来。</p>
-    <ol>
-      <li>业助按型号登记订单明细，<wbr>逐台分配设备码</li>
-      <li>研发确认文件版本，<wbr>生产记录实装配件和批次测试结果</li>
-      <li>资料齐全后，<wbr>研发部按订单明细确认归档</li>
-    </ol>
-    <h2>本期迁移预计 2 周</h2>
+    <p class="lead">销售能直接查到已出货产品的说明书、图纸和图片，减少与工厂反复确认的时间。服务人员能在维修前核对配件变更情况，避免因备件不匹配而返工。</p>
+    <p>同一型号可能有多种配置，同一张图纸也会修订。设备离厂越久，越难仅凭型号还原那次交付。本期要为每台出厂设备建立可长期查询的档案，保留当时采用的资料版本、实际装配和测试记录。</p>
+    <h2>设备出厂后的三个常见问题</h2>
+    <section>
+      <h3>1. 销售找到了同型号的图纸，为什么还要问工厂？</h3>
+      <p>假设客户要给去年买的过滤机重新配管，请销售提供接口尺寸图。客户分几次买过同一型号，其中一次改了接口。销售即使搜到几版图，也得请工厂翻出原订单、核对特殊要求，再找研发确认哪版适用。确认结果如果没有随订单保存，下次还得重查。</p>
+      <p>同一款锁螺型过滤机的两条非标生产记录，分别与同型号标准机对照，一条的 14 项参数全部相同，另一条有 5 项不同。仅看进出口口径，标准机是 DN25，后一条非标记录是 DN40。知道型号和是否非标，仍然不足以确定该用哪张图。</p>
+      <p class="answer"><strong>销售查资料</strong>　研发在办理订单时就确认本单采用的文件版本。销售按客户找到订单，再选型号，即可查看权限范围内的说明书、图纸和图片。以后发布新图，旧单仍指向原版。</p>
+    </section>
+    <section>
+      <h3>2. 服务人员知道型号，为什么还会配错件？</h3>
+      <p>同型号设备可能因客户指定、设计调整或生产替代而采用不同配件。原订单写的是客户要求，图纸写的是设计要求。服务人员准备备件时，最需要知道的是这台设备出厂时实际装了什么。</p>
+      <p>同一款滤纸型过滤机的生产记录中，电机功率分别有 3 kW 和 3.75 kW，品牌也不同。假如只按型号备货，到了现场才发现配件不匹配，就要重新询问工厂、调件，甚至再次上门。</p>
+      <p class="answer"><strong>服务查配件</strong>　生产对照实物登记关键配件的品牌和规格。服务人员凭设备码查出厂清单，核对这台设备用的是变更前还是变更后的配件。如果只登记了轴封品牌，还得核实规格再选件。交付后的换件需另查维修记录或核对现场实物。</p>
+    </section>
+    <section>
+      <h3>3. 为什么有了整单资料，仍查不清某一台设备？</h3>
+      <p>一笔订单可能有几个型号，一个型号又有多台设备。假设客户订了 10 台同款过滤机，分成 6 台和 4 台两批测试。10 台的配件配置相同，却有两份实测结果。如果只按订单保存报告，查到两份结果也无法判断报修的那台属于哪一批。</p>
+      <p>如果给每台设备各复制一套资料，遇到改图又很难分清哪些副本要更新、哪些要保留。漏记的配件规格，在厂里可以对照实物补录，出厂后就可能要请客户拍照或安排人员到场。</p>
+      <p class="answer"><strong>工厂留档</strong>　同一订单按型号分别确认文件和实装，按批记录测试结果，逐台核验设备码。相同文件只保存一份，各订单引用各自采用的版本。系统列出具体缺项，资料齐全后由研发部按订单明细归档。</p>
+    </section>
+    <aside>历史样本涵盖 17 个普通机型号，共 21 组同型号标准机与非标机对照。其中 13 组在出入口高度、外形尺寸或法兰管长度上有差异。样本只比较了登记的生产参数，未核对图纸附件，也未统计返工次数。</aside>
+    <h2>本期要建哪些功能？</h2>
+    <p>一套 PC 工作台提供两个查询入口。销售从「订单资料」查授权文件，也可以选中设备继续查件。服务人员直接进入「单机配件」，按设备码查规格和测试依据。工厂在各自的业务环节维护记录，两边查到的配件信息来自同一份档案。</p>
+    <figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 898 488" width="898" height="488" role="img" aria-labelledby="map-title map-description">
+  <title id="map-title">出货设备档案功能导图</title>
+  <desc id="map-description">设备全景查询包括订单资料、单机配件。订单与生产包括订单受理、制造与入库、测试与贴码。资料中心包括类别配置、技术文档、历史复用。档案维护包括缺项跟进、归档与更正。权限与统计包括用户与权限、统计分析。</desc>
+  <rect width="898" height="488" fill="#fff"/>
+  <g fill="none" stroke="#93aab4" stroke-width="1.4">
+    <path d="M142 244H166 M166 40V448"/>
+    <path d="M166 40H190 M322 40H348 M348 24V56"/>
+    <path d="M348 24H371"/>
+    <path d="M348 56H371"/>
+    <path d="M166 142H190 M322 142H348 M348 110V174"/>
+    <path d="M348 110H371"/>
+    <path d="M348 142H371"/>
+    <path d="M348 174H371"/>
+    <path d="M166 260H190 M322 260H348 M348 228V292"/>
+    <path d="M348 228H371"/>
+    <path d="M348 260H371"/>
+    <path d="M348 292H371"/>
+    <path d="M166 362H190 M322 362H348 M348 346V378"/>
+    <path d="M348 346H371"/>
+    <path d="M348 378H371"/>
+    <path d="M166 448H190 M322 448H348 M348 432V464"/>
+    <path d="M348 432H371"/>
+    <path d="M348 464H371"/>
+  </g>
+  <g font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" font-size="16" fill="#1a303c">
+    <rect x="1" y="221" width="141" height="46" rx="4" fill="#edf3f5" stroke="#afc3c9"/>
+    <text x="71" y="250" text-anchor="middle" font-size="18" font-weight="bold">出厂设备档案</text>
+    <g>
+      <text x="256" y="46" font-size="17" font-weight="bold" text-anchor="middle" fill="#245363">设备全景查询</text>
+      <text x="383" y="30" font-weight="bold">订单资料</text>
+      <text x="488" y="30" fill="#3c505a">销售按客户、订单和型号查授权文件，也能查配件</text>
+      <text x="383" y="62" font-weight="bold">单机配件</text>
+      <text x="488" y="62" fill="#3c505a">服务按设备码查配件规格、滤材用量和本批实测值</text>
+    </g>
+    <g>
+      <text x="256" y="148" font-size="17" font-weight="bold" text-anchor="middle" fill="#245363">订单与生产</text>
+      <text x="383" y="116" font-weight="bold">订单受理</text>
+      <text x="488" y="116" fill="#3c505a">按型号登记客户要求，按数量逐台分配设备码</text>
+      <text x="383" y="148" font-weight="bold">制造与入库</text>
+      <text x="488" y="148" fill="#3c505a">核对实际装配，登记净重、滤材和本次实拍</text>
+      <text x="383" y="180" font-weight="bold">测试与贴码</text>
+      <text x="488" y="180" fill="#3c505a">填完制造记录后按批测试，合格后逐台核验标签</text>
+    </g>
+    <g>
+      <text x="256" y="266" font-size="17" font-weight="bold" text-anchor="middle" fill="#245363">资料中心</text>
+      <text x="383" y="234" font-weight="bold">类别配置</text>
+      <text x="488" y="234" fill="#3c505a">过滤机、智能过滤机、泵浦分别维护配置单</text>
+      <text x="383" y="266" font-weight="bold">技术文档</text>
+      <text x="488" y="266" fill="#3c505a">管理文件版本，记录每笔订单采用的图纸和说明书</text>
+      <text x="383" y="298" font-weight="bold">历史复用</text>
+      <text x="488" y="298" fill="#3c505a">参考同型号旧单，常用方案可由研发确认为配置基线</text>
+    </g>
+    <g>
+      <text x="256" y="368" font-size="17" font-weight="bold" text-anchor="middle" fill="#245363">档案维护</text>
+      <text x="383" y="352" font-weight="bold">缺项跟进</text>
+      <text x="488" y="352" fill="#3c505a">按明细显示缺项，研发补图与制造、测试独立进行</text>
+      <text x="383" y="384" font-weight="bold">归档与更正</text>
+      <text x="488" y="384" fill="#3c505a">研发部按明细归档，纠错时解锁，核对后重新归档</text>
+    </g>
+    <g>
+      <text x="256" y="454" font-size="17" font-weight="bold" text-anchor="middle" fill="#245363">权限与统计</text>
+      <text x="383" y="438" font-weight="bold">用户与权限</text>
+      <text x="488" y="438" fill="#3c505a">按岗位划分查询、填写和归档权限</text>
+      <text x="383" y="470" font-weight="bold">统计分析</text>
+      <text x="488" y="470" fill="#3c505a">按月份和型号查看订购台数与资料齐备情况</text>
+    </g>
+  </g>
+</svg>
+    </figure>
+    <h2>预计用 2 周迁移，如何验收？</h2>
     <dl>
       <dt>第 1 周</dt>
-      <dd>确定迁移范围，整理订单、附件和设备码。选取同一型号变更图纸或配件前后的订单试迁。</dd>
+      <dd>确定迁移清单，按三类产品核对字段、单位和资料版本。选取同型号配置不同、同单分批测试的订单试迁，列出缺失或无法对应的记录。</dd>
       <dt>第 2 周</dt>
-      <dd>按清单迁移。由销售独立查找旧单原图，服务人员凭设备码核对变更前后的配件规格。核对通过后，新订单转入系统办理，原表保留备查。</dd>
+      <dd>按清单迁移并对账。由销售、服务人员和工厂分别用实际订单核对以下三项。核对通过后，新订单转入系统办理。</dd>
     </dl>
+    <table>
+      <thead><tr><th scope="col">核对岗位</th><th scope="col">验收标准</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">销售</th><td>给出客户、订单和型号，销售能独立调出当时的图纸。即使同型号已有新版，也无需工厂重新找图。</td></tr>
+        <tr><th scope="row">服务</th><td>选两台型号相同、配件规格不同的设备。凭设备码查到的规格与各自的原始装配记录一致。缺失的规格标明未登记，不沿用其他订单的数值。</td></tr>
+        <tr><th scope="row">工厂</th><td>从同一订单的两个测试批次各抽一台，能查回各自的实测值。发现漏项时能定位到具体订单明细和缺少的资料。</td></tr>
+      </tbody>
+    </table>
   </main>
 </body>
 </html>

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 898 488" width="898" height="488" role="img" aria-labelledby="map-title map-description">
+  <title id="map-title">出货设备档案功能导图</title>
+  <desc id="map-description">设备全景查询包括订单资料、单机配件。订单与生产包括订单受理、制造与入库、测试与贴码。资料中心包括类别配置、技术文档、历史复用。档案维护包括缺项跟进、归档与更正。权限与统计包括用户与权限、统计分析。</desc>
+  <rect width="898" height="488" fill="#fff"/>
+  <g fill="none" stroke="#93aab4" stroke-width="1.4">
+    <path d="M142 244H166 M166 40V448"/>
+    <path d="M166 40H190 M322 40H348 M348 24V56"/>
+    <path d="M348 24H371"/>
+    <path d="M348 56H371"/>
+    <path d="M166 142H190 M322 142H348 M348 110V174"/>
+    <path d="M348 110H371"/>
+    <path d="M348 142H371"/>
+    <path d="M348 174H371"/>
+    <path d="M166 260H190 M322 260H348 M348 228V292"/>
+    <path d="M348 228H371"/>
+    <path d="M348 260H371"/>
+    <path d="M348 292H371"/>
+    <path d="M166 362H190 M322 362H348 M348 346V378"/>
+    <path d="M348 346H371"/>
+    <path d="M348 378H371"/>
+    <path d="M166 448H190 M322 448H348 M348 432V464"/>
+    <path d="M348 432H371"/>
+    <path d="M348 464H371"/>
+  </g>
+  <g font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" font-size="16" fill="#1a303c">
+    <rect x="1" y="221" width="141" height="46" rx="4" fill="#edf3f5" stroke="#afc3c9"/>
+    <text x="71" y="250" text-anchor="middle" font-size="18" font-weight="bold">出厂设备档案</text>
+    <g>
+      <text x="256" y="46" font-size="17" font-weight="bold" text-anchor="middle" fill="#245363">设备全景查询</text>
+      <text x="383" y="30" font-weight="bold">订单资料</text>
+      <text x="488" y="30" fill="#3c505a">销售按客户、订单和型号查授权文件，也能查配件</text>
+      <text x="383" y="62" font-weight="bold">单机配件</text>
+      <text x="488" y="62" fill="#3c505a">服务按设备码查配件规格、滤材用量和本批实测值</text>
+    </g>
+    <g>
+      <text x="256" y="148" font-size="17" font-weight="bold" text-anchor="middle" fill="#245363">订单与生产</text>
+      <text x="383" y="116" font-weight="bold">订单受理</text>
+      <text x="488" y="116" fill="#3c505a">按型号登记客户要求，按数量逐台分配设备码</text>
+      <text x="383" y="148" font-weight="bold">制造与入库</text>
+      <text x="488" y="148" fill="#3c505a">核对实际装配，登记净重、滤材和本次实拍</text>
+      <text x="383" y="180" font-weight="bold">测试与贴码</text>
+      <text x="488" y="180" fill="#3c505a">填完制造记录后按批测试，合格后逐台核验标签</text>
+    </g>
+    <g>
+      <text x="256" y="266" font-size="17" font-weight="bold" text-anchor="middle" fill="#245363">资料中心</text>
+      <text x="383" y="234" font-weight="bold">类别配置</text>
+      <text x="488" y="234" fill="#3c505a">过滤机、智能过滤机、泵浦分别维护配置单</text>
+      <text x="383" y="266" font-weight="bold">技术文档</text>
+      <text x="488" y="266" fill="#3c505a">管理文件版本，记录每笔订单采用的图纸和说明书</text>
+      <text x="383" y="298" font-weight="bold">历史复用</text>
+      <text x="488" y="298" fill="#3c505a">参考同型号旧单，常用方案可由研发确认为配置基线</text>
+    </g>
+    <g>
+      <text x="256" y="368" font-size="17" font-weight="bold" text-anchor="middle" fill="#245363">档案维护</text>
+      <text x="383" y="352" font-weight="bold">缺项跟进</text>
+      <text x="488" y="352" fill="#3c505a">按明细显示缺项，研发补图与制造、测试独立进行</text>
+      <text x="383" y="384" font-weight="bold">归档与更正</text>
+      <text x="488" y="384" fill="#3c505a">研发部按明细归档，纠错时解锁，核对后重新归档</text>
+    </g>
+    <g>
+      <text x="256" y="454" font-size="17" font-weight="bold" text-anchor="middle" fill="#245363">权限与统计</text>
+      <text x="383" y="438" font-weight="bold">用户与权限</text>
+      <text x="488" y="438" fill="#3c505a">按岗位划分查询、填写和归档权限</text>
+      <text x="383" y="470" font-weight="bold">统计分析</text>
+      <text x="488" y="470" fill="#3c505a">按月份和型号查看订购台数与资料齐备情况</text>
+    </g>
+  </g>
+</svg>
