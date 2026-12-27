@@ -1,0 +1,34 @@
+{
+  "name": "equipment-archive",
+  "private": true,
+  "packageManager": "pnpm@11.21.0",
+  "engines": {
+    "node": ">=22.14.0"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "test": "pnpm --filter @ea/api test",
+    "contracts": "pnpm --filter @ea/api contracts",
+    "contracts:check": "pnpm --filter @ea/api contracts:check",
+    "db:start": "node scripts/local-db.mjs start",
+    "db:stop": "node scripts/local-db.mjs stop",
+    "db:migrate": "pnpm --filter @ea/api migrate",
+    "db:seed": "pnpm --filter @ea/api seed",
+    "start": "node apps/api/dist/main.js",
+    "demo": "pnpm build && node scripts/demo.mjs",
+    "test:ui": "node scripts/browser-test.mjs",
+    "check": "pnpm contracts:check && pnpm typecheck && pnpm test && pnpm build"
+  },
+  "devDependencies": {
+    "turbo": "^2.5.6",
+    "typescript": "~5.9.3",
+    "playwright-core": "^1.54.1",
+    "prettier": "^3.6.2",
+    "@types/node": "^24.1.0"
+  },
+  "optionalDependencies": {
+    "@embedded-postgres/windows-x64": "17.12.0-beta.19"
+  }
+}

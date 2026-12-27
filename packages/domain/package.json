@@ -1,0 +1,9 @@
+{
+  "name": "@ea/domain",
+  "private": true,
+  "type": "module",
+  "exports": "./index.ts",
+  "dependencies": {
+    "@ea/contracts": "workspace:*"
+  }
+}

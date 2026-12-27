@@ -1,0 +1,6 @@
+{
+  "name": "@ea/contracts",
+  "private": true,
+  "type": "module",
+  "types": "./api.d.ts"
+}

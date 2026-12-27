@@ -1,0 +1,31 @@
+node_modules/
+dist/
+.turbo/
+.local/
+.env
+.env.*
+!.env.example
+*.log
+*.tsbuildinfo
+coverage/
+test-results/
+.vite/
+
+# 只同步定稿。原型、原始资料与历史讨论保留在原设备。
+/docs/*
+!/docs/手册/
+
+# 本机编辑器、认证材料与数据库备份
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.pem
+*.key
+*.pfx
+*.p12
+*.dump
+*.backup
+*.pgpass
+*.bundle
+.npmrc
