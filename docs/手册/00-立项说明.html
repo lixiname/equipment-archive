@@ -41,27 +41,99 @@
     <h1>出货设备资料查询与配件追溯</h1>
     <p class="lead">销售能直接查到已出货产品的说明书、图纸和图片，减少与工厂反复确认的时间。服务人员能在维修前核对配件变更情况，避免因备件不匹配而返工。</p>
     <p>同一型号可能有多种配置，同一张图纸也会修订。设备离厂越久，越难仅凭型号还原那次交付。本期要为每台出厂设备建立可长期查询的档案，保留当时采用的资料版本、实际装配和测试记录。</p>
+    <h2>从接单到售后，哪些环节容易出问题？</h2>
+    <p>沿灰色箭头看业务流程，红字标出各环节可能出现的问题。订单受理后，研发确认图纸与生产装配可并行办理。</p>
+    <figure>
+<svg xmlns="http://www.w3.org/2000/svg" width="898" height="542" viewBox="0 0 898 542" role="img" aria-labelledby="flow-title flow-desc">
+  <title id="flow-title">从订单受理到设备交付后的查图与备件准备</title>
+  <desc id="flow-desc">受理后研发确认图纸，生产装配、分批测试、合格后逐台贴码核验，再入库交付。销售查图依赖本单的文件版本，服务备件依赖出厂实装和单机所属批次。红字为各环节的风险。</desc>
+  <defs>
+    <marker id="tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#74797d"/></marker>
+  </defs>
+  <rect width="898" height="542" fill="white"/>
+  <g fill="none" stroke="#74797d" stroke-width="1.45" marker-end="url(#tip)">
+    <path d="M188 113H248"/>
+    <path d="M417 113H477"/>
+    <path d="M646 113H706"/>
+    <path d="M104 138V237"/>
+    <path d="M791 138V237"/>
+    <path d="M707 263H646"/>
+    <path d="M562 288V387H333V403"/>
+    <path d="M562 387H791V403"/>
+  </g>
+  <g font-family="Microsoft YaHei,PingFang SC,sans-serif" text-anchor="middle" font-size="17" fill="#292f33">
+    <rect x="20" y="88" width="168" height="50" rx="25" stroke="#93989b" stroke-width="1.25" fill="#f7f7f7"/>
+    <text x="104" y="119">业助受理订单</text>
+    <path d="M104 88v-32" stroke="#85898c" stroke-width="1.2" marker-end="url(#tip)"/>
+    <rect x="3" y="5" width="202" height="50" rx="0" stroke="#93989b" stroke-width="1.25" fill="white"/>
+    <text x="104" y="36" fill="#be2925" font-size="16">漏记客户的特殊要求</text>
+    <rect x="249" y="88" width="168" height="50" rx="0" stroke="#93989b" stroke-width="1.25" fill="#f7f7f7"/>
+    <text x="333" y="119">生产装配设备</text>
+    <path d="M333 88v-32" stroke="#85898c" stroke-width="1.2" marker-end="url(#tip)"/>
+    <rect x="232" y="5" width="202" height="50" rx="0" stroke="#93989b" stroke-width="1.25" fill="white"/>
+    <text x="333" y="36" fill="#be2925" font-size="16">换用配件后未记录规格</text>
+    <rect x="478" y="88" width="168" height="50" rx="0" stroke="#93989b" stroke-width="1.25" fill="#f7f7f7"/>
+    <text x="562" y="119">按批测试</text>
+    <path d="M562 88v-32" stroke="#85898c" stroke-width="1.2" marker-end="url(#tip)"/>
+    <rect x="461" y="5" width="202" height="50" rx="0" stroke="#93989b" stroke-width="1.25" fill="white"/>
+    <text x="562" y="36" fill="#be2925" font-size="16">实测结果无法对应单机</text>
+    <rect x="707" y="88" width="168" height="50" rx="0" stroke="#93989b" stroke-width="1.25" fill="#f7f7f7"/>
+    <text x="791" y="119">合格后逐台贴码核验</text>
+    <path d="M791 88v-32" stroke="#85898c" stroke-width="1.2" marker-end="url(#tip)"/>
+    <rect x="690" y="5" width="202" height="50" rx="0" stroke="#93989b" stroke-width="1.25" fill="white"/>
+    <text x="791" y="36" fill="#be2925" font-size="16">标签贴错或无法识读</text>
+    <rect x="20" y="238" width="168" height="50" rx="0" stroke="#93989b" stroke-width="1.25" fill="#f7f7f7"/>
+    <text x="104" y="269">研发确认本单图纸</text>
+    <path d="M104 288v32" stroke="#85898c" stroke-width="1.2" marker-end="url(#tip)"/>
+    <rect x="3" y="321" width="202" height="50" rx="0" stroke="#93989b" stroke-width="1.25" fill="white"/>
+    <text x="104" y="352" fill="#be2925" font-size="16">同型号多版图纸混用</text>
+    <rect x="707" y="238" width="168" height="50" rx="0" stroke="#93989b" stroke-width="1.25" fill="#f7f7f7"/>
+    <text x="791" y="269">实物入库</text>
+    <path d="M791 288v32" stroke="#85898c" stroke-width="1.2" marker-end="url(#tip)"/>
+    <rect x="690" y="321" width="202" height="50" rx="0" stroke="#93989b" stroke-width="1.25" fill="white"/>
+    <text x="791" y="352" fill="#be2925" font-size="16">漏拍实物、漏记净重</text>
+    <rect x="478" y="238" width="168" height="50" rx="25" stroke="#93989b" stroke-width="1.25" fill="#f7f7f7"/>
+    <text x="562" y="269">设备交付</text>
+    <rect x="249" y="404" width="168" height="50" rx="0" stroke="#93989b" stroke-width="1.25" fill="#f7f7f7"/>
+    <text x="333" y="435">销售查找交付资料</text>
+    <path d="M333 454v32" stroke="#85898c" stroke-width="1.2" marker-end="url(#tip)"/>
+    <rect x="232" y="487" width="202" height="50" rx="0" stroke="#93989b" stroke-width="1.25" fill="white"/>
+    <text x="333" y="508" fill="#be2925" font-size="16">反复向工厂核对图纸</text>
+    <text x="333" y="528" fill="#be2925" font-size="16">客户等候时间长</text>
+    <rect x="707" y="404" width="168" height="50" rx="0" stroke="#93989b" stroke-width="1.25" fill="#f7f7f7"/>
+    <text x="791" y="435">服务人员准备备件</text>
+    <path d="M791 454v32" stroke="#85898c" stroke-width="1.2" marker-end="url(#tip)"/>
+    <rect x="690" y="487" width="202" height="50" rx="0" stroke="#93989b" stroke-width="1.25" fill="white"/>
+    <text x="791" y="508" fill="#be2925" font-size="16">备件不匹配</text>
+    <text x="791" y="528" fill="#be2925" font-size="16">需重新调件或再次上门</text>
+  </g>
+</svg>
+    </figure>
+    <p>销售要回答“当时用的是哪版图”，答案在研发选版时确定。服务人员要回答“这台机器装了什么”，答案要靠生产记录实装，再通过设备码查回。</p>
     <h2>设备出厂后的三个常见问题</h2>
     <section>
       <h3>1. 销售找到了同型号的图纸，为什么还要问工厂？</h3>
       <p>假设客户要给去年买的过滤机重新配管，请销售提供接口尺寸图。客户分几次买过同一型号，其中一次改了接口。销售即使搜到几版图，也得请工厂翻出原订单、核对特殊要求，再找研发确认哪版适用。确认结果如果没有随订单保存，下次还得重查。</p>
       <p>同一款锁螺型过滤机的两条非标生产记录，分别与同型号标准机对照，一条的 14 项参数全部相同，另一条有 5 项不同。仅看进出口口径，标准机是 DN25，后一条非标记录是 DN40。知道型号和是否非标，仍然不足以确定该用哪张图。</p>
-      <p class="answer"><strong>销售查资料</strong>　研发在办理订单时就确认本单采用的文件版本。销售按客户找到订单，再选型号，即可查看权限范围内的说明书、图纸和图片。以后发布新图，旧单仍指向原版。</p>
     </section>
     <section>
       <h3>2. 服务人员知道型号，为什么还会配错件？</h3>
       <p>同型号设备可能因客户指定、设计调整或生产替代而采用不同配件。原订单写的是客户要求，图纸写的是设计要求。服务人员准备备件时，最需要知道的是这台设备出厂时实际装了什么。</p>
       <p>同一款滤纸型过滤机的生产记录中，电机功率分别有 3 kW 和 3.75 kW，品牌也不同。假如只按型号备货，到了现场才发现配件不匹配，就要重新询问工厂、调件，甚至再次上门。</p>
-      <p class="answer"><strong>服务查配件</strong>　生产对照实物登记关键配件的品牌和规格。服务人员凭设备码查出厂清单，核对这台设备用的是变更前还是变更后的配件。如果只登记了轴封品牌，还得核实规格再选件。交付后的换件需另查维修记录或核对现场实物。</p>
     </section>
     <section>
       <h3>3. 为什么有了整单资料，仍查不清某一台设备？</h3>
       <p>一笔订单可能有几个型号，一个型号又有多台设备。假设客户订了 10 台同款过滤机，分成 6 台和 4 台两批测试。10 台的配件配置相同，却有两份实测结果。如果只按订单保存报告，查到两份结果也无法判断报修的那台属于哪一批。</p>
       <p>如果给每台设备各复制一套资料，遇到改图又很难分清哪些副本要更新、哪些要保留。漏记的配件规格，在厂里可以对照实物补录，出厂后就可能要请客户拍照或安排人员到场。</p>
-      <p class="answer"><strong>工厂留档</strong>　同一订单按型号分别确认文件和实装，按批记录测试结果，逐台核验设备码。相同文件只保存一份，各订单引用各自采用的版本。系统列出具体缺项，资料齐全后由研发部按订单明细归档。</p>
     </section>
     <aside>历史样本涵盖 17 个普通机型号，共 21 组同型号标准机与非标机对照。其中 13 组在出入口高度、外形尺寸或法兰管长度上有差异。样本只比较了登记的生产参数，未核对图纸附件，也未统计返工次数。</aside>
-    <h2>本期要建哪些功能？</h2>
+    <h2>系统如何把交付资料对应到每台设备？</h2>
+    <p class="answer"><strong>1. 受理时区分同型号订单</strong>　业助核对客户的定稿要求，按型号建立订单明细，按数量分配唯一设备码。客户再次订购同一型号时，新旧订单各自保留约定的配置。</p>
+    <p class="answer"><strong>2. 研发选版，销售按订单查图</strong>　研发确认本单采用的说明书和图纸。同一文件只保存一份，各订单引用各自采用的版本。销售按客户找到订单，再选型号，查看获授权的资料。即使后来发布新图，旧单仍指向原版。</p>
+    <p class="answer"><strong>3. 生产记录实装，服务按设备码查件</strong>　生产对照实物，在订单明细上登记关键配件的品牌和规格。服务人员凭设备码查出厂清单。若轴封只登记了品牌，仍需核实规格再选件。交付后的换件需另查维修记录或核对现场实物。</p>
+    <p class="answer"><strong>4. 按批记录测试，逐台核验设备码</strong>　以同款 10 台为例，B01 测 6 台，B02 测 4 台。查其中一台时，只调取它所属批次的实测值。制造必填项齐全即可开测，研发缺图可另行补齐。不合格批次整改后在原批复测，合格后才能贴码并逐台核验。</p>
+    <p class="answer"><strong>5. 入库补齐实物资料，研发按明细归档</strong>　生产在入库时登记净重、适用的滤材及用量，上传实拍照片。系统按订单明细列出研发、制造、测试和入库四类缺项，各岗位补齐后由研发部确认归档。资料齐备不代表测试合格，归档也不代表已发货。系统不设出货审批。</p>
+    <h2>本期工作台的功能范围</h2>
     <p>一套 PC 工作台提供两个查询入口。销售从「订单资料」查授权文件，也可以选中设备继续查件。服务人员直接进入「单机配件」，按设备码查规格和测试依据。工厂在各自的业务环节维护记录，两边查到的配件信息来自同一份档案。</p>
     <figure>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 898 488" width="898" height="488" role="img" aria-labelledby="map-title map-description">

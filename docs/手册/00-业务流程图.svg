@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="898" height="542" viewBox="0 0 898 542" role="img" aria-labelledby="flow-title flow-desc">
+  <title id="flow-title">从订单受理到设备交付后的查图与备件准备</title>
+  <desc id="flow-desc">受理后研发确认图纸，生产装配、分批测试、合格后逐台贴码核验，再入库交付。销售查图依赖本单的文件版本，服务备件依赖出厂实装和单机所属批次。红字为各环节的风险。</desc>
+  <defs>
+    <marker id="tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#74797d"/></marker>
+  </defs>
+  <rect width="898" height="542" fill="white"/>
+  <g fill="none" stroke="#74797d" stroke-width="1.45" marker-end="url(#tip)">
+    <path d="M188 113H248"/>
+    <path d="M417 113H477"/>
+    <path d="M646 113H706"/>
+    <path d="M104 138V237"/>
+    <path d="M791 138V237"/>
+    <path d="M707 263H646"/>
+    <path d="M562 288V387H333V403"/>
+    <path d="M562 387H791V403"/>
+  </g>
+  <g font-family="Microsoft YaHei,PingFang SC,sans-serif" text-anchor="middle" font-size="17" fill="#292f33">
+    <rect x="20" y="88" width="168" height="50" rx="25" stroke="#93989b" stroke-width="1.25" fill="#f7f7f7"/>
+    <text x="104" y="119">业助受理订单</text>
+    <path d="M104 88v-32" stroke="#85898c" stroke-width="1.2" marker-end="url(#tip)"/>
+    <rect x="3" y="5" width="202" height="50" rx="0" stroke="#93989b" stroke-width="1.25" fill="white"/>
+    <text x="104" y="36" fill="#be2925" font-size="16">漏记客户的特殊要求</text>
+    <rect x="249" y="88" width="168" height="50" rx="0" stroke="#93989b" stroke-width="1.25" fill="#f7f7f7"/>
+    <text x="333" y="119">生产装配设备</text>
+    <path d="M333 88v-32" stroke="#85898c" stroke-width="1.2" marker-end="url(#tip)"/>
+    <rect x="232" y="5" width="202" height="50" rx="0" stroke="#93989b" stroke-width="1.25" fill="white"/>
+    <text x="333" y="36" fill="#be2925" font-size="16">换用配件后未记录规格</text>
+    <rect x="478" y="88" width="168" height="50" rx="0" stroke="#93989b" stroke-width="1.25" fill="#f7f7f7"/>
+    <text x="562" y="119">按批测试</text>
+    <path d="M562 88v-32" stroke="#85898c" stroke-width="1.2" marker-end="url(#tip)"/>
+    <rect x="461" y="5" width="202" height="50" rx="0" stroke="#93989b" stroke-width="1.25" fill="white"/>
+    <text x="562" y="36" fill="#be2925" font-size="16">实测结果无法对应单机</text>
+    <rect x="707" y="88" width="168" height="50" rx="0" stroke="#93989b" stroke-width="1.25" fill="#f7f7f7"/>
+    <text x="791" y="119">合格后逐台贴码核验</text>
+    <path d="M791 88v-32" stroke="#85898c" stroke-width="1.2" marker-end="url(#tip)"/>
+    <rect x="690" y="5" width="202" height="50" rx="0" stroke="#93989b" stroke-width="1.25" fill="white"/>
+    <text x="791" y="36" fill="#be2925" font-size="16">标签贴错或无法识读</text>
+    <rect x="20" y="238" width="168" height="50" rx="0" stroke="#93989b" stroke-width="1.25" fill="#f7f7f7"/>
+    <text x="104" y="269">研发确认本单图纸</text>
+    <path d="M104 288v32" stroke="#85898c" stroke-width="1.2" marker-end="url(#tip)"/>
+    <rect x="3" y="321" width="202" height="50" rx="0" stroke="#93989b" stroke-width="1.25" fill="white"/>
+    <text x="104" y="352" fill="#be2925" font-size="16">同型号多版图纸混用</text>
+    <rect x="707" y="238" width="168" height="50" rx="0" stroke="#93989b" stroke-width="1.25" fill="#f7f7f7"/>
+    <text x="791" y="269">实物入库</text>
+    <path d="M791 288v32" stroke="#85898c" stroke-width="1.2" marker-end="url(#tip)"/>
+    <rect x="690" y="321" width="202" height="50" rx="0" stroke="#93989b" stroke-width="1.25" fill="white"/>
+    <text x="791" y="352" fill="#be2925" font-size="16">漏拍实物、漏记净重</text>
+    <rect x="478" y="238" width="168" height="50" rx="25" stroke="#93989b" stroke-width="1.25" fill="#f7f7f7"/>
+    <text x="562" y="269">设备交付</text>
+    <rect x="249" y="404" width="168" height="50" rx="0" stroke="#93989b" stroke-width="1.25" fill="#f7f7f7"/>
+    <text x="333" y="435">销售查找交付资料</text>
+    <path d="M333 454v32" stroke="#85898c" stroke-width="1.2" marker-end="url(#tip)"/>
+    <rect x="232" y="487" width="202" height="50" rx="0" stroke="#93989b" stroke-width="1.25" fill="white"/>
+    <text x="333" y="508" fill="#be2925" font-size="16">反复向工厂核对图纸</text>
+    <text x="333" y="528" fill="#be2925" font-size="16">客户等候时间长</text>
+    <rect x="707" y="404" width="168" height="50" rx="0" stroke="#93989b" stroke-width="1.25" fill="#f7f7f7"/>
+    <text x="791" y="435">服务人员准备备件</text>
+    <path d="M791 454v32" stroke="#85898c" stroke-width="1.2" marker-end="url(#tip)"/>
+    <rect x="690" y="487" width="202" height="50" rx="0" stroke="#93989b" stroke-width="1.25" fill="white"/>
+    <text x="791" y="508" fill="#be2925" font-size="16">备件不匹配</text>
+    <text x="791" y="528" fill="#be2925" font-size="16">需重新调件或再次上门</text>
+  </g>
+</svg>
