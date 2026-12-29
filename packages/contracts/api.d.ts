@@ -703,7 +703,6 @@ export interface operations {
                                     id: string;
                                     name: string;
                                     mime: string;
-                                    deviceId: string | null;
                                 }[];
                             };
                             progress: {
@@ -1537,13 +1536,10 @@ export interface operations {
                     note: string;
                     keep: string[];
                     images: {
-                        file: {
-                            name: string;
-                            data: string;
-                            /** @enum {string} */
-                            mime: "application/pdf" | "image/jpeg" | "image/png";
-                        };
-                        deviceId: string | null;
+                        name: string;
+                        data: string;
+                        /** @enum {string} */
+                        mime: "application/pdf" | "image/jpeg" | "image/png";
                     }[];
                 };
             };

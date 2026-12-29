@@ -191,9 +191,8 @@ export async function changeLine(c: Conn, u: User, req: Request) {
       for (const p of l.warehouse.photos)
         if (!x.keep.includes(p.id)) await c.execute(sql`delete from warehouse_photo where asset_id=${p.id}`)
       for (const img of x.images) {
-        check(!img.deviceId || devices.some((d) => d.id === img.deviceId), '照片只能关联本行有效设备')
         await c.execute(
-          sql`insert into warehouse_photo values(${l.id},${await saveFile(c, u, img.file, true)},${img.deviceId})`,
+          sql`insert into warehouse_photo(line_id, asset_id) values(${l.id},${await saveFile(c, u, img, true)})`,
         )
       }
       await event('登记入库资料', '本次保留 ' + (x.keep.length + x.images.length) + ' 张照片')

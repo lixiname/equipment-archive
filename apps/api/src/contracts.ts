@@ -86,13 +86,12 @@ const device = z.object({
   prints: z.int(),
   check: z.enum(['通过', '失败']).nullable(),
 })
-const photo = file.extend({ deviceId: id.nullable() })
 const warehouse = z.object({
   weight: num.nullable(),
   medium: note,
   extras: spec,
   note,
-  photos: photo.array(),
+  photos: file.array(),
 })
 const baseline = z.object({ id, name: str, rev: z.int(), model: str, source: str, docs: doc.array(), spec })
 const progress = z.object({ name: str, total: z.int(), missing: str.array() })
@@ -248,7 +247,7 @@ export const api = {
       extras: spec.optional(),
       note,
       keep: id.array().max(30),
-      images: z.array(z.strictObject({ file: upload, deviceId: id.nullable() })).max(12),
+      images: upload.array().max(12),
     }),
     ok,
     ['build'],

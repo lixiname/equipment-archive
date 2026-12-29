@@ -864,25 +864,12 @@
                                     },
                                     "mime": {
                                       "type": "string"
-                                    },
-                                    "deviceId": {
-                                      "anyOf": [
-                                        {
-                                          "type": "string",
-                                          "format": "uuid",
-                                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
-                                        },
-                                        {
-                                          "type": "null"
-                                        }
-                                      ]
                                     }
                                   },
                                   "required": [
                                     "id",
                                     "name",
-                                    "mime",
-                                    "deviceId"
+                                    "mime"
                                   ],
                                   "additionalProperties": false
                                 }
@@ -3166,51 +3153,29 @@
                     "items": {
                       "type": "object",
                       "properties": {
-                        "file": {
-                          "type": "object",
-                          "properties": {
-                            "name": {
-                              "type": "string",
-                              "minLength": 1,
-                              "maxLength": 120
-                            },
-                            "data": {
-                              "type": "string",
-                              "minLength": 4,
-                              "maxLength": 11200000
-                            },
-                            "mime": {
-                              "type": "string",
-                              "enum": [
-                                "application/pdf",
-                                "image/jpeg",
-                                "image/png"
-                              ]
-                            }
-                          },
-                          "required": [
-                            "name",
-                            "data",
-                            "mime"
-                          ],
-                          "additionalProperties": false
+                        "name": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 120
                         },
-                        "deviceId": {
-                          "anyOf": [
-                            {
-                              "type": "string",
-                              "format": "uuid",
-                              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
-                            },
-                            {
-                              "type": "null"
-                            }
+                        "data": {
+                          "type": "string",
+                          "minLength": 4,
+                          "maxLength": 11200000
+                        },
+                        "mime": {
+                          "type": "string",
+                          "enum": [
+                            "application/pdf",
+                            "image/jpeg",
+                            "image/png"
                           ]
                         }
                       },
                       "required": [
-                        "file",
-                        "deviceId"
+                        "name",
+                        "data",
+                        "mime"
                       ],
                       "additionalProperties": false
                     }

@@ -9,8 +9,7 @@ const s = useStore(),
   wh = l.warehouse,
   weight = ref(wh.weight),
   medium = ref(wh.medium),
-  note = ref(wh.note),
-  device = ref('')
+  note = ref(wh.note)
 const rule = s.ruleFor(l)
 const fields = rule.fields.filter((f) => f.stage === '入库')
 const extras = ref({ ...wh.extras })
@@ -27,7 +26,7 @@ async function save() {
       medium: medium.value,
       note: note.value,
       keep: photos.value.map((p) => p.id),
-      images: files.value.map((file) => ({ file, deviceId: device.value || null })),
+      images: files.value,
     },
     '入库资料已保存',
   )
@@ -51,28 +50,19 @@ async function save() {
       />
       <el-form-item label="入库备注"><el-input v-model="note" /></el-form-item>
     </div>
-    <div v-if="editable" class="grid two">
-      <el-form-item label="本次产品实拍" :required="rule.warehouse.includes('产品视图')">
-        <UploadBox v-model="files" image />
-      </el-form-item>
-      <el-form-item label="新上传照片的适用范围">
-        <el-select v-model="device">
-          <el-option value="" label="本行设备共用" />
-          <el-option
-            v-for="d in l.devices.filter((d) => !d.voided)"
-            :key="d.id"
-            :value="d.id"
-            :label="d.code"
-          />
-        </el-select>
-      </el-form-item>
-    </div>
+    <el-form-item
+      v-if="editable"
+      label="本次产品实拍（本订单行全部设备共用）"
+      :required="rule.warehouse.includes('产品视图')"
+    >
+      <UploadBox v-model="files" image />
+    </el-form-item>
   </el-form>
   <div class="flex photos">
     <div v-for="(p, i) in photos" :key="p.id">
       <a :href="fileUrl(p.id)" target="_blank" rel="noopener"><img :src="fileUrl(p.id)" :alt="p.name" /></a>
       <p>
-        {{ l.devices.find((d) => d.id === p.deviceId)?.code || '共用照片' }}
+        {{ p.name }}
         <el-button v-if="editable" link type="danger" @click="photos.splice(i, 1)">移除</el-button>
       </p>
     </div>

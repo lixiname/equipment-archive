@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 308" width="900" height="308" role="img" aria-labelledby="title desc">
+  <title id="title">入库照片与设备的归属</title>
+  <desc id="desc">订单行最多一份入库记录，每份可含多张照片。设备属于订单行和该行内的测试批次。入库照片与设备没有直接关联。</desc>
+  <rect width="900" height="308" fill="white"/>
+  <g fill="none" stroke="#71859b" stroke-width="2">
+    <path d="M91 122V47H363M537 47H722M178 154H809V229M91 186V261H363M537 261H722"/>
+  </g>
+  <g font-family="Microsoft YaHei,PingFang SC,sans-serif" text-anchor="middle" font-size="16" font-weight="bold" fill="#213e60">
+    <text x="110" y="108">1</text>
+    <text x="330" y="37">0..1</text>
+    <text x="557" y="37">1</text>
+    <text x="692" y="37">0..*</text>
+    <text x="198" y="143">1</text>
+    <text x="779" y="216">1..*</text>
+    <text x="110" y="212">1</text>
+    <text x="330" y="251">1..*</text>
+    <text x="557" y="251">1</text>
+    <text x="692" y="251">0..*</text>
+    <rect x="5" y="123" width="172" height="62" rx="9" stroke="#007568" stroke-width="2" fill="#007568"/>
+    <text x="91" y="161" font-size="21" fill="white">订单行</text>
+    <rect x="364" y="16" width="172" height="62" rx="9" stroke="#007568" stroke-width="2" fill="#007568"/>
+    <text x="450" y="54" font-size="21" fill="white">入库记录</text>
+    <rect x="723" y="16" width="172" height="62" rx="9" stroke="#a45108" stroke-width="2" fill="white"/>
+    <text x="809" y="54" font-size="21" fill="#a45108">入库照片</text>
+    <rect x="364" y="230" width="172" height="62" rx="9" stroke="#007568" stroke-width="2" fill="#007568"/>
+    <text x="450" y="268" font-size="21" fill="white">测试批次</text>
+    <rect x="723" y="230" width="172" height="62" rx="9" stroke="#007568" stroke-width="2" fill="#007568"/>
+    <text x="809" y="268" font-size="21" fill="white">设备实例</text>
+  </g>
+</svg>

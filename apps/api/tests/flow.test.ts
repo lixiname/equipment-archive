@@ -120,10 +120,30 @@ it('分批、测试、贴码、入库、归档、解锁、并发和跨行隔离'
     medium: '初效 1 支',
     note: '',
     keep: [],
-    images: [{ file, deviceId: other.devices[0].id }],
+    images: [file],
   }
-  await post(worker, 'warehouse', receipt, 400)
-  await post(worker, 'warehouse', { ...receipt, images: [{ file, deviceId: null }] })
+  await post(worker, 'warehouse', { ...receipt, images: [{ ...file, deviceId: last.id }] }, 400)
+  await post(worker, 'warehouse', receipt)
+  const readReceipt = async () => (await lines(worker)).find((v) => v.id === l.id)!.warehouse
+  const saved = await readReceipt()
+  expect(saved.photos).toHaveLength(1)
+  expect(saved.photos[0]).not.toHaveProperty('deviceId')
+  await call(worker, 'warehouse', { ...rev(other), ...receipt, keep: [saved.photos[0].id] }, 400)
+  // 替换时第二张图片损坏，原记录、原图和版本号应一并保留。
+  await post(
+    worker,
+    'warehouse',
+    {
+      ...receipt,
+      weight: 99,
+      images: [file, { ...file, data: 'YWJj' }],
+    },
+    400,
+  )
+  expect(await readReceipt()).toEqual(saved)
+  await post(assistant, 'quantity', { cancel: [last.id], add: 0, reason: '减量' })
+  expect(await readReceipt()).toEqual(saved)
+  expect(l.progress.find((p) => p.name === '入库')?.missing).toEqual([])
   await post(tech, 'archive', {}, 400)
   const documents = source.docs.map((d) => d.id)
   await post(tech, 'docs', { documents })

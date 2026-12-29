@@ -217,7 +217,7 @@ export async function seed() {
           sql`insert into warehouse(line_id,weight,medium,note) values(${l.id},${38 + i},${item.category === '过滤机' ? '10 μm 滤芯 × 6 支' : ''},'演示数据')`,
         )
         await t.execute(
-          sql`insert into warehouse_photo values(${l.id},${await saveFile(t, u, image)},null)`,
+          sql`insert into warehouse_photo(line_id, asset_id) values(${l.id},${await saveFile(t, u, image)})`,
         )
         await t.execute(
           sql`insert into label_event(device_id,actor,action,scanned) select id,${actors.production},'通过',code from device where line_id=${l.id}`,

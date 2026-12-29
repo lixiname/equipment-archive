@@ -57,7 +57,7 @@ export function summarize(line: Line, r: Rule, today = businessDate()) {
         k === '裸机净重'
           ? !!wh.weight
           : k === '产品视图'
-            ? wh.photos.some((p) => !p.deviceId || devices.some((d) => d.id === p.deviceId))
+            ? wh.photos.length > 0
             : k === '滤材规格与数量'
               ? !!wh.medium.trim()
               : !!wh.extras[k],

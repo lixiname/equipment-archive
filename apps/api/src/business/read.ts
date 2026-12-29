@@ -20,7 +20,7 @@ export async function readLines(c: Conn, id?: string, policies?: Awaited<ReturnT
  coalesce((select jsonb_agg(${doc} order by d.purpose) from line_document r join document_version v on v.id=r.version_id join document d on d.id=v.doc_id
     where r.line_id=l.id and removed_at is null),'[]') docs,
  jsonb_build_object('extras',coalesce(w.extras,'{}'),'weight',w.weight,'medium',coalesce(w.medium,''),'note',coalesce(w.note,''),'photos',
-    coalesce((select jsonb_agg(${file}||jsonb_build_object('deviceId',p.device_id)) from warehouse_photo p join asset a on a.id=p.asset_id where p.line_id=l.id),'[]')) warehouse,
+    coalesce((select jsonb_agg(${file} order by a.created_at, a.id) from warehouse_photo p join asset a on a.id=p.asset_id where p.line_id=l.id),'[]')) warehouse,
  coalesce((select jsonb_agg(jsonb_build_object('id',b.id,'seq',b.seq,'result',b.result,'revision',b.revision,'testedAt',
     to_char(b.tested_at at time zone 'Asia/Shanghai','YYYY-MM-DD HH24:MI')) order by b.seq) from test_batch b where b.line_id=l.id),'[]') batches,
  coalesce((select jsonb_agg(jsonb_build_object('id',e.id,'code',e.code,'seq',e.seq,'batchId',e.batch_id,'voided',e.voided_at is not null,
