@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 370" width="960" height="370" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" role="img"><title>同一批测试的设备，装的是同一种电机吗？</title><desc>十台设备按六加四分批测试，按八加二分配电机，共用一组入库照片。</desc><defs><marker id="tip" orient="auto" markerWidth="7" markerHeight="7" refX="6" refY="3.5"><path d="M0 0L7 3.5L0 7Z" fill="#657e8a"/></marker></defs>
+<rect x="0" y="0" width="960" height="370" rx="0" fill="#fff" stroke="none"/>
+<text x="22" y="37" fill="#006f63" font-size="22" font-weight="700" text-anchor="start">01</text>
+<text x="74" y="37" fill="#19384b" font-size="23" font-weight="700" text-anchor="start">同一批测试的设备，装的是同一种电机吗？</text>
+<text x="938" y="36" fill="#4a6576" font-size="15" font-weight="400" text-anchor="end">项目案例 · 假设允许混装</text>
+<path d="M22 57H938" stroke="#dbe5e9" stroke-width="1.8" fill="none"/>
+<text x="209" y="95" fill="#19384b" font-size="17" font-weight="700" text-anchor="middle">001</text>
+<text x="285" y="95" fill="#19384b" font-size="17" font-weight="700" text-anchor="middle">002</text>
+<text x="361" y="95" fill="#19384b" font-size="17" font-weight="700" text-anchor="middle">003</text>
+<text x="437" y="95" fill="#19384b" font-size="17" font-weight="700" text-anchor="middle">004</text>
+<text x="513" y="95" fill="#19384b" font-size="17" font-weight="700" text-anchor="middle">005</text>
+<text x="589" y="95" fill="#19384b" font-size="17" font-weight="700" text-anchor="middle">006</text>
+<text x="665" y="95" fill="#19384b" font-size="17" font-weight="700" text-anchor="middle">007</text>
+<text x="741" y="95" fill="#19384b" font-size="17" font-weight="700" text-anchor="middle">008</text>
+<text x="817" y="95" fill="#19384b" font-size="17" font-weight="700" text-anchor="middle">009</text>
+<text x="893" y="95" fill="#19384b" font-size="17" font-weight="700" text-anchor="middle">010</text>
+<text x="29" y="142" fill="#19384b" font-size="18" font-weight="700" text-anchor="start">测试批次</text>
+<rect x="173" y="110" width="452" height="50" rx="6" fill="#eaf2fc" stroke="#245894"/>
+<text x="399.0" y="142" fill="#245894" font-size="17" font-weight="700" text-anchor="middle">B01 · 6 台</text>
+<rect x="629" y="110" width="300" height="50" rx="6" fill="#e3f4ee" stroke="#006f63"/>
+<text x="779.0" y="142" fill="#006f63" font-size="17" font-weight="700" text-anchor="middle">B02 · 4 台</text>
+<text x="29" y="206" fill="#19384b" font-size="18" font-weight="700" text-anchor="start">实装电机</text>
+<rect x="173" y="174" width="604" height="50" rx="6" fill="#eaf2fc" stroke="#245894"/>
+<text x="475.0" y="206" fill="#245894" font-size="17" font-weight="700" text-anchor="middle">A 品牌 · 8 台</text>
+<rect x="781" y="174" width="148" height="50" rx="6" fill="#fff0e8" stroke="#ac4228"/>
+<text x="855.0" y="206" fill="#ac4228" font-size="17" font-weight="700" text-anchor="middle">B 品牌 · 2 台</text>
+<text x="29" y="270" fill="#19384b" font-size="18" font-weight="700" text-anchor="start">入库实拍</text>
+<rect x="173" y="238" width="756" height="50" rx="6" fill="#f1f5f7" stroke="#19384b"/>
+<text x="551.0" y="270" fill="#19384b" font-size="17" font-weight="700" text-anchor="middle">同一订单行 · 共用一组照片</text>
+<rect x="22" y="312" width="916" height="46" rx="6" fill="#f1f5f7" stroke="none"/>
+<text x="40" y="341" fill="#19384b" font-size="17" font-weight="700" text-anchor="start">007 与 009 都在 B02，电机品牌却不同。测试批次只能回答“在哪一批测过”。</text>
+</svg>

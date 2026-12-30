@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 411" width="960" height="411" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" role="img"><title>从哪一单提炼？新订单又用了哪一版？</title><desc>订单甲提炼出方案 V1，订单乙选用 V1，后续发布 V2 不会自动替换乙单的起始方案。</desc><defs><marker id="tip" orient="auto" markerWidth="7" markerHeight="7" refX="6" refY="3.5"><path d="M0 0L7 3.5L0 7Z" fill="#657e8a"/></marker></defs>
+<rect x="0" y="0" width="960" height="411" rx="0" fill="#fff" stroke="none"/>
+<text x="22" y="37" fill="#006f63" font-size="22" font-weight="700" text-anchor="start">06</text>
+<text x="74" y="37" fill="#19384b" font-size="23" font-weight="700" text-anchor="start">从哪一单提炼？新订单又用了哪一版？</text>
+<text x="938" y="36" fill="#4a6576" font-size="15" font-weight="400" text-anchor="end">项目设计 · 配置基线</text>
+<path d="M22 57H938" stroke="#dbe5e9" stroke-width="1.8" fill="none"/>
+<rect x="28" y="97" width="207" height="68" rx="6" fill="#f1f5f7" stroke="#19384b"/>
+<text x="131.5" y="127.0" fill="#19384b" font-size="18" font-weight="700" text-anchor="middle">历史订单甲</text>
+<text x="131.5" y="150.0" fill="#19384b" font-size="15" font-weight="400" text-anchor="middle">已核实实装与图版</text>
+<rect x="376" y="97" width="208" height="68" rx="6" fill="#eaf2fc" stroke="#245894"/>
+<text x="480.0" y="127.0" fill="#245894" font-size="18" font-weight="700" text-anchor="middle">耐腐蚀方案 V1</text>
+<text x="480.0" y="150.0" fill="#19384b" font-size="15" font-weight="400" text-anchor="middle">图 01 · 指定材质</text>
+<rect x="724" y="97" width="208" height="68" rx="6" fill="#e3f4ee" stroke="#006f63"/>
+<text x="828.0" y="127.0" fill="#006f63" font-size="18" font-weight="700" text-anchor="middle">新订单乙</text>
+<text x="828.0" y="150.0" fill="#19384b" font-size="15" font-weight="400" text-anchor="middle">起始版本仍是 V1</text>
+<path d="M235 131H374" stroke="#657e8a" stroke-width="1.8" fill="none" marker-end="url(#tip)"/>
+<text x="305" y="118" fill="#4a6576" font-size="15" font-weight="400" text-anchor="middle">提炼并批准</text>
+<path d="M584 131H722" stroke="#657e8a" stroke-width="1.8" fill="none" marker-end="url(#tip)"/>
+<text x="653" y="118" fill="#4a6576" font-size="15" font-weight="400" text-anchor="middle">整套选用</text>
+<rect x="376" y="250" width="208" height="68" rx="6" fill="#eaf2fc" stroke="#245894"/>
+<text x="480.0" y="280.0" fill="#245894" font-size="18" font-weight="700" text-anchor="middle">耐腐蚀方案 V2</text>
+<text x="480.0" y="303.0" fill="#19384b" font-size="15" font-weight="400" text-anchor="middle">图 02 · 修订材质</text>
+<path d="M480 165V248" stroke="#657e8a" stroke-width="1.8" fill="none" marker-end="url(#tip)"/>
+<text x="492" y="211" fill="#4a6576" font-size="15" font-weight="400" text-anchor="start">后续升版</text>
+<rect x="724" y="250" width="208" height="68" rx="6" fill="#e3f4ee" stroke="#006f63"/>
+<text x="828.0" y="280.0" fill="#006f63" font-size="18" font-weight="700" text-anchor="middle">乙单实际装配</text>
+<text x="828.0" y="303.0" fill="#19384b" font-size="15" font-weight="400" text-anchor="middle">生产据实确认</text>
+<path d="M828 165V248" stroke="#657e8a" stroke-width="1.8" fill="none" marker-end="url(#tip)"/>
+<text x="841" y="211" fill="#4a6576" font-size="15" font-weight="400" text-anchor="start">核实实物</text>
+<text x="28" y="247" fill="#19384b" font-size="17" font-weight="700" text-anchor="start">两条关系各有用途</text>
+<text x="28" y="277" fill="#4a6576" font-size="16" font-weight="400" text-anchor="start">查版本来源，可回到甲单。</text>
+<text x="28" y="305" fill="#4a6576" font-size="16" font-weight="400" text-anchor="start">查乙单起点，可回到 V1。</text>
+<rect x="22" y="353" width="916" height="46" rx="6" fill="#f1f5f7" stroke="none"/>
+<text x="40" y="382" fill="#19384b" font-size="17" font-weight="700" text-anchor="start">箭头表示业务动作。V2 发布后，乙单的起始版本和已核实实装都保持原值。</text>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 397" width="960" height="397" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" role="img"><title>什么时候才需要填写法兰标准？</title><desc>示例规则要求选择法兰连接时提供法兰标准，其他连接方式不检查此项。</desc><defs><marker id="tip" orient="auto" markerWidth="7" markerHeight="7" refX="6" refY="3.5"><path d="M0 0L7 3.5L0 7Z" fill="#657e8a"/></marker></defs>
+<rect x="0" y="0" width="960" height="397" rx="0" fill="#fff" stroke="none"/>
+<text x="22" y="37" fill="#006f63" font-size="22" font-weight="700" text-anchor="start">03</text>
+<text x="74" y="37" fill="#19384b" font-size="23" font-weight="700" text-anchor="start">什么时候才需要填写法兰标准？</text>
+<text x="938" y="36" fill="#4a6576" font-size="15" font-weight="400" text-anchor="end">SAP Variant Configuration · 规则示例</text>
+<path d="M22 57H938" stroke="#dbe5e9" stroke-width="1.8" fill="none"/>
+<rect x="23" y="169" width="166" height="68" rx="6" fill="#eaf2fc" stroke="#245894"/>
+<text x="106.0" y="199.0" fill="#245894" font-size="18" font-weight="700" text-anchor="middle">接口形式</text>
+<text x="106.0" y="222.0" fill="#19384b" font-size="15" font-weight="400" text-anchor="middle">订单选项</text>
+<path d="M189 203H218" stroke="#657e8a" stroke-width="1.8" fill="none" marker-end="url(#tip)"/>
+<path d="M220 203L306 142L392 203L306 264Z" fill="#f1f5f7" stroke="#657e8a"/>
+<text x="306" y="209" fill="#19384b" font-size="17" font-weight="700" text-anchor="middle">法兰连接？</text>
+<path d="M306 142V106H452" stroke="#657e8a" stroke-width="1.8" fill="none" marker-end="url(#tip)"/>
+<text x="374" y="95" fill="#006f63" font-size="16" font-weight="700" text-anchor="middle">是</text>
+<path d="M306 264V300H452" stroke="#657e8a" stroke-width="1.8" fill="none" marker-end="url(#tip)"/>
+<text x="374" y="289" fill="#4a6576" font-size="16" font-weight="700" text-anchor="middle">否</text>
+<rect x="454" y="74" width="213" height="68" rx="6" fill="#eaf2fc" stroke="#245894"/>
+<text x="560.5" y="104.0" fill="#245894" font-size="18" font-weight="700" text-anchor="middle">显示法兰标准</text>
+<text x="560.5" y="127.0" fill="#19384b" font-size="15" font-weight="400" text-anchor="middle">适用且必填</text>
+<rect x="454" y="266" width="213" height="68" rx="6" fill="#f1f5f7" stroke="#19384b"/>
+<text x="560.5" y="296.0" fill="#19384b" font-size="18" font-weight="700" text-anchor="middle">隐藏法兰标准</text>
+<text x="560.5" y="319.0" fill="#19384b" font-size="15" font-weight="400" text-anchor="middle">不计入缺项</text>
+<path d="M667 108H723" stroke="#657e8a" stroke-width="1.8" fill="none" marker-end="url(#tip)"/>
+<path d="M693 108V202H723" stroke="#657e8a" stroke-width="1.8" fill="none" marker-end="url(#tip)"/>
+<rect x="725" y="74" width="211" height="68" rx="6" fill="#e3f4ee" stroke="#006f63"/>
+<text x="830.5" y="104.0" fill="#006f63" font-size="18" font-weight="700" text-anchor="middle">已填写</text>
+<text x="830.5" y="127.0" fill="#19384b" font-size="15" font-weight="400" text-anchor="middle">通过该项校验</text>
+<rect x="725" y="168" width="211" height="68" rx="6" fill="#fff0e8" stroke="#ac4228"/>
+<text x="830.5" y="198.0" fill="#ac4228" font-size="18" font-weight="700" text-anchor="middle">未填写</text>
+<text x="830.5" y="221.0" fill="#19384b" font-size="15" font-weight="400" text-anchor="middle">提示补录标准</text>
+<path d="M667 300H723" stroke="#657e8a" stroke-width="1.8" fill="none" marker-end="url(#tip)"/>
+<rect x="725" y="266" width="211" height="68" rx="6" fill="#e3f4ee" stroke="#006f63"/>
+<text x="830.5" y="296.0" fill="#006f63" font-size="18" font-weight="700" text-anchor="middle">不适用</text>
+<text x="830.5" y="319.0" fill="#19384b" font-size="15" font-weight="400" text-anchor="middle">无需填写占位值</text>
+<rect x="22" y="339" width="916" height="46" rx="6" fill="#f1f5f7" stroke="none"/>
+<text x="40" y="368" fill="#19384b" font-size="17" font-weight="700" text-anchor="start">先判定是否适用，再检查是否缺失。即使选项校验通过，实际装配仍需生产核实。</text>
+</svg>

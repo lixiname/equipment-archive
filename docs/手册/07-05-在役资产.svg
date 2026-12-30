@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 408" width="960" height="408" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" role="img"><title>备件清单、出厂记录和维修记录，应该信哪一份？</title><desc>备件清单说明兼容选择，实装记录说明出厂状态，维修工单说明最后一次确认的换件情况。</desc><defs><marker id="tip" orient="auto" markerWidth="7" markerHeight="7" refX="6" refY="3.5"><path d="M0 0L7 3.5L0 7Z" fill="#657e8a"/></marker></defs>
+<rect x="0" y="0" width="960" height="408" rx="0" fill="#fff" stroke="none"/>
+<text x="22" y="37" fill="#006f63" font-size="22" font-weight="700" text-anchor="start">05</text>
+<text x="74" y="37" fill="#19384b" font-size="23" font-weight="700" text-anchor="start">备件清单、出厂记录和维修记录，应该信哪一份？</text>
+<text x="938" y="36" fill="#4a6576" font-size="15" font-weight="400" text-anchor="end">Oracle Maintenance · 在役资产</text>
+<path d="M22 57H938" stroke="#dbe5e9" stroke-width="1.8" fill="none"/>
+<text x="26" y="97" fill="#4a6576" font-size="16" font-weight="700" text-anchor="start">备件计划</text>
+<text x="346" y="97" fill="#4a6576" font-size="16" font-weight="700" text-anchor="start">出厂记录</text>
+<text x="666" y="97" fill="#4a6576" font-size="16" font-weight="700" text-anchor="start">维修工单</text>
+<rect x="26" y="117" width="268" height="68" rx="6" fill="#eaf2fc" stroke="#245894"/>
+<text x="160.0" y="147.0" fill="#245894" font-size="18" font-weight="700" text-anchor="middle">可选电机 B 或 C</text>
+<text x="160.0" y="170.0" fill="#19384b" font-size="15" font-weight="400" text-anchor="middle">兼容性经过确认</text>
+<rect x="346" y="117" width="268" height="68" rx="6" fill="#f1f5f7" stroke="#19384b"/>
+<text x="480.0" y="147.0" fill="#19384b" font-size="18" font-weight="700" text-anchor="middle">009 出厂装电机 B</text>
+<text x="480.0" y="170.0" fill="#19384b" font-size="15" font-weight="400" text-anchor="middle">生产核实</text>
+<rect x="666" y="117" width="268" height="68" rx="6" fill="#e3f4ee" stroke="#006f63"/>
+<text x="800.0" y="147.0" fill="#006f63" font-size="18" font-weight="700" text-anchor="middle">009 拆下 B，装入 C</text>
+<text x="800.0" y="170.0" fill="#19384b" font-size="15" font-weight="400" text-anchor="middle">记录换件日期与经办人</text>
+<path d="M160 185V238" stroke="#657e8a" stroke-width="1.8" fill="none" marker-end="url(#tip)"/>
+<path d="M480 185V238" stroke="#657e8a" stroke-width="1.8" fill="none" marker-end="url(#tip)"/>
+<path d="M800 185V238" stroke="#657e8a" stroke-width="1.8" fill="none" marker-end="url(#tip)"/>
+<rect x="26" y="240" width="268" height="68" rx="6" fill="#eaf2fc" stroke="#245894"/>
+<text x="160.0" y="270.0" fill="#245894" font-size="18" font-weight="700" text-anchor="middle">能备什么？</text>
+<text x="160.0" y="293.0" fill="#19384b" font-size="15" font-weight="400" text-anchor="middle">可准备 B 或 C</text>
+<rect x="346" y="240" width="268" height="68" rx="6" fill="#f1f5f7" stroke="#19384b"/>
+<text x="480.0" y="270.0" fill="#19384b" font-size="18" font-weight="700" text-anchor="middle">原来装了什么？</text>
+<text x="480.0" y="293.0" fill="#19384b" font-size="15" font-weight="400" text-anchor="middle">出厂时为 B</text>
+<rect x="666" y="240" width="268" height="68" rx="6" fill="#e3f4ee" stroke="#006f63"/>
+<text x="800.0" y="270.0" fill="#006f63" font-size="18" font-weight="700" text-anchor="middle">最后确认装了什么？</text>
+<text x="800.0" y="293.0" fill="#19384b" font-size="15" font-weight="400" text-anchor="middle">截至该次维修为 C</text>
+<rect x="22" y="350" width="916" height="46" rx="6" fill="#f1f5f7" stroke="none"/>
+<text x="40" y="379" fill="#19384b" font-size="17" font-weight="700" text-anchor="start">维修记录有空档时，只能报告最后一次确认的状态和日期。实际选件前仍要核实现场情况。</text>
+</svg>

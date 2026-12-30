@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 395" width="960" height="395" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" role="img"><title>同一套配置生产两台，为什么只改一台？</title><desc>从配置 K 生成 009 和 010 两台设备，只有 009 在维修后换装电机 C。</desc><defs><marker id="tip" orient="auto" markerWidth="7" markerHeight="7" refX="6" refY="3.5"><path d="M0 0L7 3.5L0 7Z" fill="#657e8a"/></marker></defs>
+<rect x="0" y="0" width="960" height="395" rx="0" fill="#fff" stroke="none"/>
+<text x="22" y="37" fill="#006f63" font-size="22" font-weight="700" text-anchor="start">02</text>
+<text x="74" y="37" fill="#19384b" font-size="23" font-weight="700" text-anchor="start">同一套配置生产两台，为什么只改一台？</text>
+<text x="938" y="36" fill="#4a6576" font-size="15" font-weight="400" text-anchor="end">PTC Windchill · 配置与实例</text>
+<path d="M22 57H938" stroke="#dbe5e9" stroke-width="1.8" fill="none"/>
+<text x="140" y="94" fill="#4a6576" font-size="16" font-weight="700" text-anchor="middle">已发布的结构配置</text>
+<text x="467" y="94" fill="#4a6576" font-size="16" font-weight="700" text-anchor="middle">出厂时的设备实例</text>
+<text x="815" y="94" fill="#4a6576" font-size="16" font-weight="700" text-anchor="middle">现场维护之后</text>
+<rect x="26" y="172" width="228" height="68" rx="6" fill="#eaf2fc" stroke="#245894"/>
+<text x="140.0" y="202.0" fill="#245894" font-size="18" font-weight="700" text-anchor="middle">配置 K</text>
+<text x="140.0" y="225.0" fill="#19384b" font-size="15" font-weight="400" text-anchor="middle">电机 B · 尺寸图 01</text>
+<path d="M254 206H303V153H353" stroke="#657e8a" stroke-width="1.8" fill="none" marker-end="url(#tip)"/>
+<rect x="354" y="119" width="226" height="68" rx="6" fill="#e3f4ee" stroke="#006f63"/>
+<text x="467.0" y="149.0" fill="#006f63" font-size="18" font-weight="700" text-anchor="middle">设备 009</text>
+<text x="467.0" y="172.0" fill="#19384b" font-size="15" font-weight="400" text-anchor="middle">电机 B</text>
+<path d="M580 153H699" stroke="#657e8a" stroke-width="1.8" fill="none" marker-end="url(#tip)"/>
+<path d="M254 206H303V261H353" stroke="#657e8a" stroke-width="1.8" fill="none" marker-end="url(#tip)"/>
+<rect x="354" y="227" width="226" height="68" rx="6" fill="#e3f4ee" stroke="#006f63"/>
+<text x="467.0" y="257.0" fill="#006f63" font-size="18" font-weight="700" text-anchor="middle">设备 010</text>
+<text x="467.0" y="280.0" fill="#19384b" font-size="15" font-weight="400" text-anchor="middle">电机 B</text>
+<path d="M580 261H699" stroke="#657e8a" stroke-width="1.8" fill="none" marker-end="url(#tip)"/>
+<rect x="700" y="119" width="230" height="68" rx="6" fill="#fff0e8" stroke="#ac4228"/>
+<text x="815.0" y="149.0" fill="#ac4228" font-size="18" font-weight="700" text-anchor="middle">009 · 电机 C</text>
+<text x="815.0" y="172.0" fill="#19384b" font-size="15" font-weight="400" text-anchor="middle">保留换件前的记录</text>
+<rect x="700" y="227" width="230" height="68" rx="6" fill="#e3f4ee" stroke="#006f63"/>
+<text x="815.0" y="257.0" fill="#006f63" font-size="18" font-weight="700" text-anchor="middle">010 · 电机 B</text>
+<text x="815.0" y="280.0" fill="#19384b" font-size="15" font-weight="400" text-anchor="middle">原装配状态不变</text>
+<text x="640" y="141" fill="#4a6576" font-size="15" font-weight="400" text-anchor="middle">现场换件</text>
+<text x="640" y="249" fill="#4a6576" font-size="15" font-weight="400" text-anchor="middle">未换件</text>
+<rect x="22" y="337" width="916" height="46" rx="6" fill="#f1f5f7" stroke="none"/>
+<text x="40" y="366" fill="#19384b" font-size="17" font-weight="700" text-anchor="start">配置 K 仍说明两台设备最初的共同依据。一次换件只改变 009 的在役状态。</text>
+</svg>
