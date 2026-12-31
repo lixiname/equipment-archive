@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="502" viewBox="0 0 1080 502" role="img" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-weight="700" text-anchor="middle">
+<title>产品配置与设备档案系统的定位</title><desc>汇集订单信息、研发图版、生产实装与测试结果，供销售查交付资料、售后查出厂配件和研发复用历史方案。ERP 接口为规划示意。</desc>
+<defs><marker id="toBeArrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M3 1L8 5L3 9" stroke="#cbc6bf" fill="none" stroke-width="1.5"/></marker></defs>
+<rect width="1080" height="502" fill="#2d2c2b"/>
+<path d="M146 65H412Q422 65 422 75V217Q422 227 432 227H460" fill="none" stroke="#aba8a4" stroke-width="1.5" marker-end="url(#toBeArrow)"/>
+<path d="M146 189H386Q396 189 396 199V234Q396 246 408 246H460" fill="none" stroke="#aba8a4" stroke-width="1.5" marker-end="url(#toBeArrow)"/>
+<path d="M146 313H386Q396 313 396 301V276Q396 264 408 264H460" fill="none" stroke="#aba8a4" stroke-width="1.5" marker-end="url(#toBeArrow)"/>
+<path d="M146 437H426Q436 437 436 427V293Q436 283 446 283H460" fill="none" stroke="#aba8a4" stroke-width="1.5" marker-end="url(#toBeArrow)"/>
+<path d="M756 232H792Q802 232 802 222V131Q802 121 812 121H828" fill="none" stroke="#aba8a4" stroke-width="1.5" marker-end="url(#toBeArrow)"/>
+<path d="M756 255H828" fill="none" stroke="#aba8a4" stroke-width="1.5" marker-end="url(#toBeArrow)"/>
+<path d="M756 278H792Q802 278 802 288V379Q802 389 812 389H828" fill="none" stroke="#aba8a4" stroke-width="1.5" marker-end="url(#toBeArrow)"/>
+<rect x="20" y="32" width="126" height="66" rx="18" fill="#351f17" stroke="#59463d" stroke-width="1.4"/><text x="83" y="71" fill="#edb49d" font-size="18">ERP</text>
+<rect x="166" y="47" width="216" height="36" rx="18" fill="#2d2c2b" stroke="#82b5ff" stroke-width="1.4"/><text x="274" y="71" fill="#edb49d" font-size="16">订单、客户、型号、数量</text>
+<rect x="20" y="156" width="126" height="66" rx="18" fill="#351f17" stroke="#59463d" stroke-width="1.4"/><text x="83" y="195" fill="#edb49d" font-size="18">研发</text>
+<rect x="170" y="171" width="208" height="36" rx="18" fill="#2d2c2b" stroke="#82b5ff" stroke-width="1.4"/><text x="274" y="195" fill="#edb49d" font-size="16">图纸、版本、配置规则</text>
+<rect x="20" y="280" width="126" height="66" rx="18" fill="#351f17" stroke="#59463d" stroke-width="1.4"/><text x="83" y="319" fill="#edb49d" font-size="18">生产</text>
+<rect x="170" y="295" width="208" height="36" rx="18" fill="#2d2c2b" stroke="#82b5ff" stroke-width="1.4"/><text x="274" y="319" fill="#edb49d" font-size="16">实装、替代、设备标识</text>
+<rect x="20" y="404" width="126" height="66" rx="18" fill="#351f17" stroke="#59463d" stroke-width="1.4"/><text x="83" y="443" fill="#edb49d" font-size="18">质量</text>
+<rect x="220" y="419" width="108" height="36" rx="18" fill="#2d2c2b" stroke="#82b5ff" stroke-width="1.4"/><text x="274" y="443" fill="#edb49d" font-size="16">测试结果</text>
+<rect x="464" y="216" width="292" height="78" rx="18" fill="#29413c" stroke="#00927b" stroke-width="1.4"/><text x="610" y="261" fill="#fff" font-size="20">产品配置与设备档案系统</text>
+<rect x="832" y="88" width="228" height="66" rx="18" fill="#351f17" stroke="#59463d" stroke-width="1.4"/><text x="946" y="127" fill="#edb49d" font-size="18">销售查交付资料</text>
+<rect x="832" y="222" width="228" height="66" rx="18" fill="#351f17" stroke="#59463d" stroke-width="1.4"/><text x="946" y="261" fill="#edb49d" font-size="18">售后查出厂配件</text>
+<rect x="832" y="356" width="228" height="66" rx="18" fill="#351f17" stroke="#59463d" stroke-width="1.4"/><text x="946" y="395" fill="#edb49d" font-size="18">研发复用历史方案</text>
+<text x="755" y="474" fill="#e0d8d2" font-size="16">ERP 对接为规划示例，当前由业助登记订单。</text>
+</svg>

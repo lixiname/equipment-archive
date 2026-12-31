@@ -33,6 +33,7 @@
       th, td { padding: 8px }
       thead th:first-child { width: 80px }
     }
+    @media print { figure { break-inside: avoid } svg { min-width: 0 } h2 { break-after: avoid } }
   </style>
 </head>
 <body>
@@ -41,6 +42,81 @@
     <h1>出货设备资料查询与配件追溯</h1>
     <p class="lead">销售能直接查到已出货产品的说明书、图纸和图片，减少与工厂反复确认的时间。服务人员能在维修前核对配件变更情况，避免因备件不匹配而返工。</p>
     <p>同一型号可能有多种配置，同一张图纸也会修订。设备离厂越久，越难仅凭型号还原那次交付。本期要为每台出厂设备建立可长期查询的档案，保留当时采用的资料版本、实际装配和测试记录。</p>
+    <h2>已有 ERP，为什么还要建立设备档案？</h2>
+    <p>以一笔 10 台过滤机的订单为例。ERP 里可以查到领用了 10 台电机，售后要回答的却是“009 号机出厂时装了哪种电机？”如果图纸、装配单和测试表分散在不同岗位，仍得请工厂逐项核对。下图以一种常见的分工为例。</p>
+    <figure>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="626" viewBox="0 0 1080 626" role="img" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-weight="700" text-anchor="middle">
+<title>已有 ERP 时，资料仍可能分散在哪里？</title><desc>示例场景。ERP 管理采购、库存、工单和财务。研发、生产和质量分别保存图纸、装配和测试资料。售后通过电话和消息跨部门核对。</desc>
+<defs><marker id="asIsArrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M3 1L8 5L3 9" stroke="#cbc6bf" fill="none" stroke-width="1.5"/></marker></defs>
+<rect width="1080" height="626" fill="#2d2c2b"/>
+<path d="M245 77H345" fill="none" stroke="#aba8a4" stroke-width="1.5" marker-end="url(#asIsArrow)"/>
+<path d="M435 110V152H94V196" fill="none" stroke="#aba8a4" stroke-width="1.5" marker-end="url(#asIsArrow)"/>
+<path d="M435 110V152H278V196" fill="none" stroke="#aba8a4" stroke-width="1.5" marker-end="url(#asIsArrow)"/>
+<path d="M435 110V152H462V196" fill="none" stroke="#aba8a4" stroke-width="1.5" marker-end="url(#asIsArrow)"/>
+<path d="M435 110V152H646V196" fill="none" stroke="#aba8a4" stroke-width="1.5" marker-end="url(#asIsArrow)"/>
+<path d="M462 265V283Q462 291 470 291H837" fill="none" stroke="#aba8a4" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#asIsArrow)"/>
+<path d="M910 85V115" fill="none" stroke="#aba8a4" stroke-width="1.5" marker-end="url(#asIsArrow)"/>
+<path d="M910 181V255" fill="none" stroke="#aba8a4" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#asIsArrow)"/>
+<path d="M910 324V351" fill="none" stroke="#aba8a4" stroke-width="1.5" marker-end="url(#asIsArrow)"/>
+<path d="M910 417V444" fill="none" stroke="#aba8a4" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#asIsArrow)"/>
+<path d="M910 513V540" fill="none" stroke="#aba8a4" stroke-width="1.5" marker-end="url(#asIsArrow)"/>
+<path d="M235 407H295" fill="none" stroke="#aba8a4" stroke-width="1.5" marker-end="url(#asIsArrow)"/>
+<path d="M552 407H739Q750 407 750 396V317Q750 310 757 310H839" fill="none" stroke="#aba8a4" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#asIsArrow)"/>
+<path d="M425 376V350Q425 341 416 341H21Q9 341 9 329V30Q9 18 21 18H746Q758 18 758 30V42Q758 52 768 52H839" fill="none" stroke="#aba8a4" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#asIsArrow)"/>
+<rect x="65" y="44" width="180" height="66" rx="18" fill="#351f17" stroke="#59463d" stroke-width="1.4"/><text x="155" y="83" fill="#edb49d" font-size="18">客户订单</text>
+<rect x="349" y="44" width="172" height="66" rx="18" fill="#351f17" stroke="#59463d" stroke-width="1.4"/><text x="435" y="83" fill="#edb49d" font-size="18">ERP</text>
+<rect x="19" y="199" width="150" height="66" rx="18" fill="#351f17" stroke="#59463d" stroke-width="1.4"/><text x="94" y="238" fill="#edb49d" font-size="18">采购管理</text>
+<rect x="203" y="199" width="150" height="66" rx="18" fill="#351f17" stroke="#59463d" stroke-width="1.4"/><text x="278" y="238" fill="#edb49d" font-size="18">库存管理</text>
+<rect x="387" y="199" width="150" height="66" rx="18" fill="#351f17" stroke="#59463d" stroke-width="1.4"/><text x="462" y="238" fill="#edb49d" font-size="18">生产工单</text>
+<rect x="571" y="199" width="150" height="66" rx="18" fill="#351f17" stroke="#59463d" stroke-width="1.4"/><text x="646" y="238" fill="#edb49d" font-size="18">财务核算</text>
+<rect x="842" y="19" width="136" height="66" rx="18" fill="#351f17" stroke="#59463d" stroke-width="1.4"/><text x="910" y="58" fill="#edb49d" font-size="18">研发部门</text>
+<rect x="842" y="258" width="136" height="66" rx="18" fill="#351f17" stroke="#59463d" stroke-width="1.4"/><text x="910" y="297" fill="#edb49d" font-size="18">生产部门</text>
+<rect x="842" y="447" width="136" height="66" rx="18" fill="#351f17" stroke="#59463d" stroke-width="1.4"/><text x="910" y="486" fill="#edb49d" font-size="18">质量部门</text>
+<rect x="773" y="119" width="274" height="62" rx="18" fill="#554f4c" stroke="#d97648" stroke-width="1.4"/><text x="910" y="156" fill="#fff" font-size="17">CAD / Excel / 共享文件夹</text>
+<rect x="773" y="355" width="274" height="62" rx="18" fill="#554f4c" stroke="#d97648" stroke-width="1.4"/><text x="910" y="392" fill="#fff" font-size="17">纸质工单 / Excel / 钉钉</text>
+<rect x="773" y="544" width="274" height="62" rx="18" fill="#554f4c" stroke="#d97648" stroke-width="1.4"/><text x="910" y="581" fill="#fff" font-size="17">测试表 / 检验记录</text>
+<rect x="75" y="374" width="160" height="66" rx="18" fill="#351f17" stroke="#59463d" stroke-width="1.4"/><text x="155" y="413" fill="#edb49d" font-size="18">售后部门</text>
+<rect x="298" y="376" width="254" height="62" rx="18" fill="#554f4c" stroke="#d97648" stroke-width="1.4"/><text x="425" y="413" fill="#fff" font-size="17">微信 / Excel / 电话询问</text>
+<g font-size="17" fill="#f1ddd2" text-anchor="start"><text x="78" y="514">橙框　各岗位分别保存或传递的资料</text><text x="78" y="552">虚线　跨部门传递、询问或核对</text></g>
+</svg>
+    </figure>
+    <h2>本期建设什么？</h2>
+    <p>本期建设一套产品配置与设备档案系统。研发确认本单采用的图版，生产核实实装，测试结果按批次登记。销售按订单查交付资料，售后凭设备码查出厂配件，研发可从历史订单提炼复用方案。</p>
+    <figure>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="502" viewBox="0 0 1080 502" role="img" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-weight="700" text-anchor="middle">
+<title>产品配置与设备档案系统的定位</title><desc>汇集订单信息、研发图版、生产实装与测试结果，供销售查交付资料、售后查出厂配件和研发复用历史方案。ERP 接口为规划示意。</desc>
+<defs><marker id="toBeArrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M3 1L8 5L3 9" stroke="#cbc6bf" fill="none" stroke-width="1.5"/></marker></defs>
+<rect width="1080" height="502" fill="#2d2c2b"/>
+<path d="M146 65H412Q422 65 422 75V217Q422 227 432 227H460" fill="none" stroke="#aba8a4" stroke-width="1.5" marker-end="url(#toBeArrow)"/>
+<path d="M146 189H386Q396 189 396 199V234Q396 246 408 246H460" fill="none" stroke="#aba8a4" stroke-width="1.5" marker-end="url(#toBeArrow)"/>
+<path d="M146 313H386Q396 313 396 301V276Q396 264 408 264H460" fill="none" stroke="#aba8a4" stroke-width="1.5" marker-end="url(#toBeArrow)"/>
+<path d="M146 437H426Q436 437 436 427V293Q436 283 446 283H460" fill="none" stroke="#aba8a4" stroke-width="1.5" marker-end="url(#toBeArrow)"/>
+<path d="M756 232H792Q802 232 802 222V131Q802 121 812 121H828" fill="none" stroke="#aba8a4" stroke-width="1.5" marker-end="url(#toBeArrow)"/>
+<path d="M756 255H828" fill="none" stroke="#aba8a4" stroke-width="1.5" marker-end="url(#toBeArrow)"/>
+<path d="M756 278H792Q802 278 802 288V379Q802 389 812 389H828" fill="none" stroke="#aba8a4" stroke-width="1.5" marker-end="url(#toBeArrow)"/>
+<rect x="20" y="32" width="126" height="66" rx="18" fill="#351f17" stroke="#59463d" stroke-width="1.4"/><text x="83" y="71" fill="#edb49d" font-size="18">ERP</text>
+<rect x="166" y="47" width="216" height="36" rx="18" fill="#2d2c2b" stroke="#82b5ff" stroke-width="1.4"/><text x="274" y="71" fill="#edb49d" font-size="16">订单、客户、型号、数量</text>
+<rect x="20" y="156" width="126" height="66" rx="18" fill="#351f17" stroke="#59463d" stroke-width="1.4"/><text x="83" y="195" fill="#edb49d" font-size="18">研发</text>
+<rect x="170" y="171" width="208" height="36" rx="18" fill="#2d2c2b" stroke="#82b5ff" stroke-width="1.4"/><text x="274" y="195" fill="#edb49d" font-size="16">图纸、版本、配置规则</text>
+<rect x="20" y="280" width="126" height="66" rx="18" fill="#351f17" stroke="#59463d" stroke-width="1.4"/><text x="83" y="319" fill="#edb49d" font-size="18">生产</text>
+<rect x="170" y="295" width="208" height="36" rx="18" fill="#2d2c2b" stroke="#82b5ff" stroke-width="1.4"/><text x="274" y="319" fill="#edb49d" font-size="16">实装、替代、设备标识</text>
+<rect x="20" y="404" width="126" height="66" rx="18" fill="#351f17" stroke="#59463d" stroke-width="1.4"/><text x="83" y="443" fill="#edb49d" font-size="18">质量</text>
+<rect x="220" y="419" width="108" height="36" rx="18" fill="#2d2c2b" stroke="#82b5ff" stroke-width="1.4"/><text x="274" y="443" fill="#edb49d" font-size="16">测试结果</text>
+<rect x="464" y="216" width="292" height="78" rx="18" fill="#29413c" stroke="#00927b" stroke-width="1.4"/><text x="610" y="261" fill="#fff" font-size="20">产品配置与设备档案系统</text>
+<rect x="832" y="88" width="228" height="66" rx="18" fill="#351f17" stroke="#59463d" stroke-width="1.4"/><text x="946" y="127" fill="#edb49d" font-size="18">销售查交付资料</text>
+<rect x="832" y="222" width="228" height="66" rx="18" fill="#351f17" stroke="#59463d" stroke-width="1.4"/><text x="946" y="261" fill="#edb49d" font-size="18">售后查出厂配件</text>
+<rect x="832" y="356" width="228" height="66" rx="18" fill="#351f17" stroke="#59463d" stroke-width="1.4"/><text x="946" y="395" fill="#edb49d" font-size="18">研发复用历史方案</text>
+<text x="755" y="474" fill="#e0d8d2" font-size="16">ERP 对接为规划示例，当前由业助登记订单。</text>
+</svg>
+    </figure>
+    <aside>图中按业务职责划分信息来源。当前由业助登记订单、生产岗位录入测试结果。采购、库存、财务核算继续由原系统负责。</aside>
+    <ul>
+      <li><strong>轻量级 PLM（产品生命周期管理）</strong>　产品配置、技术资料、版本管理。保留每笔订单实际采用的图版。</li>
+      <li><strong>轻量级 MES（制造执行）</strong>　实际装配、设备标识、生产追溯。通过设备码查回订单行实装和所属测试批次。</li>
+      <li><strong>轻量级 QMS（质量管理）</strong>　测试记录与质量依据。按批核对实测值和合格结论，区分资料齐备与测试合格。</li>
+      <li><strong>Installed Base（已交付设备档案）</strong>　按设备码查询出厂配件。交付后换过件的，还需查维修记录或核实现场实物。</li>
+    </ul>
+    <p class="answer">以 009 号机为例，只有确认同一订单行的 10 台设备实装一致，才能用共用清单回答。若其中一台临时换件，当前系统无法单独表示这项差异，需回查装配凭据。</p>
     <h2>从接单到售后，哪些环节容易出问题？</h2>
     <p>沿灰色箭头看业务流程，红字标出各环节可能出现的问题。订单受理后，研发确认图纸与生产装配可并行办理。</p>
     <figure>

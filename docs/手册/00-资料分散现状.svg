@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="626" viewBox="0 0 1080 626" role="img" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-weight="700" text-anchor="middle">
+<title>已有 ERP 时，资料仍可能分散在哪里？</title><desc>示例场景。ERP 管理采购、库存、工单和财务。研发、生产和质量分别保存图纸、装配和测试资料。售后通过电话和消息跨部门核对。</desc>
+<defs><marker id="asIsArrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M3 1L8 5L3 9" stroke="#cbc6bf" fill="none" stroke-width="1.5"/></marker></defs>
+<rect width="1080" height="626" fill="#2d2c2b"/>
+<path d="M245 77H345" fill="none" stroke="#aba8a4" stroke-width="1.5" marker-end="url(#asIsArrow)"/>
+<path d="M435 110V152H94V196" fill="none" stroke="#aba8a4" stroke-width="1.5" marker-end="url(#asIsArrow)"/>
+<path d="M435 110V152H278V196" fill="none" stroke="#aba8a4" stroke-width="1.5" marker-end="url(#asIsArrow)"/>
+<path d="M435 110V152H462V196" fill="none" stroke="#aba8a4" stroke-width="1.5" marker-end="url(#asIsArrow)"/>
+<path d="M435 110V152H646V196" fill="none" stroke="#aba8a4" stroke-width="1.5" marker-end="url(#asIsArrow)"/>
+<path d="M462 265V283Q462 291 470 291H837" fill="none" stroke="#aba8a4" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#asIsArrow)"/>
+<path d="M910 85V115" fill="none" stroke="#aba8a4" stroke-width="1.5" marker-end="url(#asIsArrow)"/>
+<path d="M910 181V255" fill="none" stroke="#aba8a4" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#asIsArrow)"/>
+<path d="M910 324V351" fill="none" stroke="#aba8a4" stroke-width="1.5" marker-end="url(#asIsArrow)"/>
+<path d="M910 417V444" fill="none" stroke="#aba8a4" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#asIsArrow)"/>
+<path d="M910 513V540" fill="none" stroke="#aba8a4" stroke-width="1.5" marker-end="url(#asIsArrow)"/>
+<path d="M235 407H295" fill="none" stroke="#aba8a4" stroke-width="1.5" marker-end="url(#asIsArrow)"/>
+<path d="M552 407H739Q750 407 750 396V317Q750 310 757 310H839" fill="none" stroke="#aba8a4" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#asIsArrow)"/>
+<path d="M425 376V350Q425 341 416 341H21Q9 341 9 329V30Q9 18 21 18H746Q758 18 758 30V42Q758 52 768 52H839" fill="none" stroke="#aba8a4" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#asIsArrow)"/>
+<rect x="65" y="44" width="180" height="66" rx="18" fill="#351f17" stroke="#59463d" stroke-width="1.4"/><text x="155" y="83" fill="#edb49d" font-size="18">客户订单</text>
+<rect x="349" y="44" width="172" height="66" rx="18" fill="#351f17" stroke="#59463d" stroke-width="1.4"/><text x="435" y="83" fill="#edb49d" font-size="18">ERP</text>
+<rect x="19" y="199" width="150" height="66" rx="18" fill="#351f17" stroke="#59463d" stroke-width="1.4"/><text x="94" y="238" fill="#edb49d" font-size="18">采购管理</text>
+<rect x="203" y="199" width="150" height="66" rx="18" fill="#351f17" stroke="#59463d" stroke-width="1.4"/><text x="278" y="238" fill="#edb49d" font-size="18">库存管理</text>
+<rect x="387" y="199" width="150" height="66" rx="18" fill="#351f17" stroke="#59463d" stroke-width="1.4"/><text x="462" y="238" fill="#edb49d" font-size="18">生产工单</text>
+<rect x="571" y="199" width="150" height="66" rx="18" fill="#351f17" stroke="#59463d" stroke-width="1.4"/><text x="646" y="238" fill="#edb49d" font-size="18">财务核算</text>
+<rect x="842" y="19" width="136" height="66" rx="18" fill="#351f17" stroke="#59463d" stroke-width="1.4"/><text x="910" y="58" fill="#edb49d" font-size="18">研发部门</text>
+<rect x="842" y="258" width="136" height="66" rx="18" fill="#351f17" stroke="#59463d" stroke-width="1.4"/><text x="910" y="297" fill="#edb49d" font-size="18">生产部门</text>
+<rect x="842" y="447" width="136" height="66" rx="18" fill="#351f17" stroke="#59463d" stroke-width="1.4"/><text x="910" y="486" fill="#edb49d" font-size="18">质量部门</text>
+<rect x="773" y="119" width="274" height="62" rx="18" fill="#554f4c" stroke="#d97648" stroke-width="1.4"/><text x="910" y="156" fill="#fff" font-size="17">CAD / Excel / 共享文件夹</text>
+<rect x="773" y="355" width="274" height="62" rx="18" fill="#554f4c" stroke="#d97648" stroke-width="1.4"/><text x="910" y="392" fill="#fff" font-size="17">纸质工单 / Excel / 钉钉</text>
+<rect x="773" y="544" width="274" height="62" rx="18" fill="#554f4c" stroke="#d97648" stroke-width="1.4"/><text x="910" y="581" fill="#fff" font-size="17">测试表 / 检验记录</text>
+<rect x="75" y="374" width="160" height="66" rx="18" fill="#351f17" stroke="#59463d" stroke-width="1.4"/><text x="155" y="413" fill="#edb49d" font-size="18">售后部门</text>
+<rect x="298" y="376" width="254" height="62" rx="18" fill="#554f4c" stroke="#d97648" stroke-width="1.4"/><text x="425" y="413" fill="#fff" font-size="17">微信 / Excel / 电话询问</text>
+<g font-size="17" fill="#f1ddd2" text-anchor="start"><text x="78" y="514">橙框　各岗位分别保存或传递的资料</text><text x="78" y="552">虚线　跨部门传递、询问或核对</text></g>
+</svg>
