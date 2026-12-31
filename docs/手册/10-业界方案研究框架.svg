@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="492" viewBox="0 0 1120 492" role="img" font-family="Microsoft YaHei,PingFang SC,sans-serif" text-anchor="middle" font-weight="bold">
+<title>产品配置与设备档案系统的四个研究领域</title>
+<desc>从轻量级 PLM、MES、QMS 和 Installed Base 四个领域分别考察三个研究主题。箭头表示主题归属。</desc>
+<defs><marker id="tip" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L7 4L0 8Z" fill="#b4b1ad"/></marker></defs>
+<rect width="1120" height="492" fill="#2d2c2b"/>
+<rect x="388" y="24" width="344" height="68" rx="16" fill="#29413c" stroke="#00927b" stroke-width="1.6"/><text x="560" y="65" font-size="24" fill="#fff">产品配置与设备档案系统</text>
+<path d="M560 92V123H149V153" stroke="#b4b1ad" stroke-width="1.6" fill="none" marker-end="url(#tip)"/>
+<rect x="26" y="156" width="246" height="61" rx="16" fill="#351f17" stroke="#805947" stroke-width="1.6"/><text x="149" y="193" font-size="21" fill="#edb49d">轻量级 PLM</text>
+<path d="M42 217V277H65" stroke="#b4b1ad" stroke-width="1.6" fill="none" marker-end="url(#tip)"/>
+<rect x="68" y="251" width="204" height="52" rx="16" fill="#2d2c2b" stroke="#82b5ff" stroke-width="1.6"/><text x="170" y="284" font-size="18" fill="#f3ddd2">产品配置与变型</text>
+<path d="M42 217V355H65" stroke="#b4b1ad" stroke-width="1.6" fill="none" marker-end="url(#tip)"/>
+<rect x="68" y="329" width="204" height="52" rx="16" fill="#2d2c2b" stroke="#82b5ff" stroke-width="1.6"/><text x="170" y="362" font-size="18" fill="#f3ddd2">技术文档与版本</text>
+<path d="M42 217V433H65" stroke="#b4b1ad" stroke-width="1.6" fill="none" marker-end="url(#tip)"/>
+<rect x="68" y="407" width="204" height="52" rx="16" fill="#2d2c2b" stroke="#82b5ff" stroke-width="1.6"/><text x="170" y="440" font-size="18" fill="#f3ddd2">工程变更与影响分析</text>
+<path d="M560 92V123H423V153" stroke="#b4b1ad" stroke-width="1.6" fill="none" marker-end="url(#tip)"/>
+<rect x="300" y="156" width="246" height="61" rx="16" fill="#351f17" stroke="#805947" stroke-width="1.6"/><text x="423" y="193" font-size="21" fill="#edb49d">轻量级 MES</text>
+<path d="M316 217V277H339" stroke="#b4b1ad" stroke-width="1.6" fill="none" marker-end="url(#tip)"/>
+<rect x="342" y="251" width="204" height="52" rx="16" fill="#2d2c2b" stroke="#82b5ff" stroke-width="1.6"/><text x="444" y="284" font-size="18" fill="#f3ddd2">实际装配</text>
+<path d="M316 217V355H339" stroke="#b4b1ad" stroke-width="1.6" fill="none" marker-end="url(#tip)"/>
+<rect x="342" y="329" width="204" height="52" rx="16" fill="#2d2c2b" stroke="#82b5ff" stroke-width="1.6"/><text x="444" y="362" font-size="18" fill="#f3ddd2">设备标识</text>
+<path d="M316 217V433H339" stroke="#b4b1ad" stroke-width="1.6" fill="none" marker-end="url(#tip)"/>
+<rect x="342" y="407" width="204" height="52" rx="16" fill="#2d2c2b" stroke="#82b5ff" stroke-width="1.6"/><text x="444" y="440" font-size="18" fill="#f3ddd2">产品谱系</text>
+<path d="M560 92V123H697V153" stroke="#b4b1ad" stroke-width="1.6" fill="none" marker-end="url(#tip)"/>
+<rect x="574" y="156" width="246" height="61" rx="16" fill="#351f17" stroke="#805947" stroke-width="1.6"/><text x="697" y="193" font-size="21" fill="#edb49d">轻量级 QMS</text>
+<path d="M590 217V277H613" stroke="#b4b1ad" stroke-width="1.6" fill="none" marker-end="url(#tip)"/>
+<rect x="616" y="251" width="204" height="52" rx="16" fill="#2d2c2b" stroke="#82b5ff" stroke-width="1.6"/><text x="718" y="284" font-size="18" fill="#f3ddd2">检验要求</text>
+<path d="M590 217V355H613" stroke="#b4b1ad" stroke-width="1.6" fill="none" marker-end="url(#tip)"/>
+<rect x="616" y="329" width="204" height="52" rx="16" fill="#2d2c2b" stroke="#82b5ff" stroke-width="1.6"/><text x="718" y="362" font-size="18" fill="#f3ddd2">测试与复测</text>
+<path d="M590 217V433H613" stroke="#b4b1ad" stroke-width="1.6" fill="none" marker-end="url(#tip)"/>
+<rect x="616" y="407" width="204" height="52" rx="16" fill="#2d2c2b" stroke="#82b5ff" stroke-width="1.6"/><text x="718" y="440" font-size="18" fill="#f3ddd2">质量证据</text>
+<path d="M560 92V123H971V153" stroke="#b4b1ad" stroke-width="1.6" fill="none" marker-end="url(#tip)"/>
+<rect x="848" y="156" width="246" height="61" rx="16" fill="#351f17" stroke="#805947" stroke-width="1.6"/><text x="971" y="193" font-size="21" fill="#edb49d">Installed Base</text>
+<path d="M864 217V277H887" stroke="#b4b1ad" stroke-width="1.6" fill="none" marker-end="url(#tip)"/>
+<rect x="890" y="251" width="204" height="52" rx="16" fill="#2d2c2b" stroke="#82b5ff" stroke-width="1.6"/><text x="992" y="284" font-size="18" fill="#f3ddd2">设备实例</text>
+<path d="M864 217V355H887" stroke="#b4b1ad" stroke-width="1.6" fill="none" marker-end="url(#tip)"/>
+<rect x="890" y="329" width="204" height="52" rx="16" fill="#2d2c2b" stroke="#82b5ff" stroke-width="1.6"/><text x="992" y="362" font-size="18" fill="#f3ddd2">出厂档案</text>
+<path d="M864 217V433H887" stroke="#b4b1ad" stroke-width="1.6" fill="none" marker-end="url(#tip)"/>
+<rect x="890" y="407" width="204" height="52" rx="16" fill="#2d2c2b" stroke="#82b5ff" stroke-width="1.6"/><text x="992" y="440" font-size="18" fill="#f3ddd2">配件与维修履历</text>
+</svg>
