@@ -1,0 +1,149 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ISA-95 制造系统分层与信息流</title>
+<style>*{box-sizing:border-box}body{font:16px/1.8 "Microsoft YaHei",sans-serif;color:#15394c;max-width:1140px;padding:18px 24px;margin:auto}h1{font-size:28px}h2{font-size:21px;color:#007062;margin-top:32px}figure{overflow:auto;margin:0}svg{width:100%;min-width:800px;height:auto;display:block}table{width:100%;border-collapse:collapse}th,td{padding:10px;text-align:left;vertical-align:top;border-bottom:1px solid #d3e0e4}th{background:#eef5f7}a{color:#225d9a}li{margin:8px 0}@media(max-width:640px){body{padding:12px;font-size:15px}h1{font-size:22px}td,th{padding:5px;overflow-wrap:anywhere}}@media print{svg{min-width:0}figure,tr{break-inside:avoid}h2{break-after:avoid}}</style><body><h1>09　ISA-95 制造系统分层与信息流</h1>
+<p><strong>读图时沿两条路径走。</strong> 向下看一笔生产计划怎样落实到阀门动作，向上看一次压力变化怎样成为测试记录。两侧虚线说明技术资料从哪里来、生产结果可以保存到哪里。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 842" width="1080" height="842" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" role="img">
+<title>ISA-95 制造系统分层与过滤机测试信息流</title>
+<desc>从企业计划、制造运营、监视控制、感知执行到实际生产。蓝色向下传递任务，绿色向上反馈结果。两侧虚线表示 PLM 与设备档案的示例接口。</desc>
+<defs>
+<marker id="a0" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path fill="#225d9a" d="M0 0L8 4L0 8Z"/></marker>
+<marker id="a1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path fill="#007062" d="M0 0L8 4L0 8Z"/></marker>
+<marker id="a2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path fill="#556d7a" d="M0 0L8 4L0 8Z"/></marker>
+</defs>
+<rect x="0" y="0" width="1080" height="842" rx="9" fill="white" stroke="none"/>
+<text x="30" y="43" text-anchor="start" font-weight="700" font-size="24" fill="#007062">ISA-95  /  IEC 62264</text>
+<text x="30" y="82" text-anchor="start" font-weight="700" font-size="30" fill="#15394c">从生产计划到现场测试</text>
+<text x="1046" y="43" text-anchor="end" font-weight="400" font-size="19" fill="#556d7a">制造系统分层与信息流</text>
+<text x="770" y="81" text-anchor="middle" font-weight="700" font-size="18" fill="#225d9a">↓ 任务与控制</text>
+<text x="971" y="81" text-anchor="middle" font-weight="700" font-size="18" fill="#007062">↑ 数据与结果</text>
+<rect x="305" y="115" width="470" height="91" rx="9" fill="#f1f6f8" stroke="#cbdbe1"/>
+<rect x="324" y="131" width="55" height="32" rx="9" fill="#dce9ee" stroke="none"/>
+<text x="351" y="154" text-anchor="middle" font-weight="700" font-size="20" fill="#15394c">L4</text>
+<text x="395" y="155" text-anchor="start" font-weight="700" font-size="23" fill="#15394c">业务计划与物流</text>
+<text x="325" y="188" text-anchor="start" font-weight="400" font-size="18" fill="#15394c">ERP  ·  安排 10 台过滤机的生产与交期</text>
+<path d="M423 206v47" stroke="#225d9a" fill="none" stroke-width="2.2" marker-end="url(#a0)"/>
+<path d="M657 255v-47" stroke="#007062" fill="none" stroke-width="2.2" marker-end="url(#a1)"/>
+<text x="407" y="237" text-anchor="end" font-weight="700" font-size="17" fill="#225d9a">生产计划与数量</text>
+<text x="673" y="237" text-anchor="start" font-weight="700" font-size="17" fill="#007062">完工数量与用料</text>
+<rect x="305" y="255" width="470" height="91" rx="9" fill="#15394c" stroke="#cbdbe1"/>
+<rect x="324" y="271" width="55" height="32" rx="9" fill="#007062" stroke="none"/>
+<text x="351" y="294" text-anchor="middle" font-weight="700" font-size="20" fill="white">L3</text>
+<text x="395" y="295" text-anchor="start" font-weight="700" font-size="23" fill="white">制造运营管理</text>
+<text x="325" y="328" text-anchor="start" font-weight="400" font-size="18" fill="#e6faff">MES  ·  分配测试任务，汇总各批结果</text>
+<path d="M423 346v47" stroke="#225d9a" fill="none" stroke-width="2.2" marker-end="url(#a0)"/>
+<path d="M657 395v-47" stroke="#007062" fill="none" stroke-width="2.2" marker-end="url(#a1)"/>
+<text x="407" y="377" text-anchor="end" font-weight="700" font-size="17" fill="#225d9a">测试任务与条件</text>
+<text x="673" y="377" text-anchor="start" font-weight="700" font-size="17" fill="#007062">读数与运行状态</text>
+<rect x="305" y="395" width="470" height="91" rx="9" fill="#f1f6f8" stroke="#cbdbe1"/>
+<rect x="324" y="411" width="55" height="32" rx="9" fill="#dce9ee" stroke="none"/>
+<text x="351" y="434" text-anchor="middle" font-weight="700" font-size="20" fill="#15394c">L2</text>
+<text x="395" y="435" text-anchor="start" font-weight="700" font-size="23" fill="#15394c">监视与控制</text>
+<text x="325" y="468" text-anchor="start" font-weight="400" font-size="18" fill="#15394c">PLC / DCS  ·  控制测试顺序，监视压力</text>
+<path d="M423 486v47" stroke="#225d9a" fill="none" stroke-width="2.2" marker-end="url(#a0)"/>
+<path d="M657 535v-47" stroke="#007062" fill="none" stroke-width="2.2" marker-end="url(#a1)"/>
+<text x="407" y="517" text-anchor="end" font-weight="700" font-size="17" fill="#225d9a">执行器控制信号</text>
+<text x="673" y="517" text-anchor="start" font-weight="700" font-size="17" fill="#007062">压力测量信号</text>
+<rect x="305" y="535" width="470" height="91" rx="9" fill="#f1f6f8" stroke="#cbdbe1"/>
+<rect x="324" y="551" width="55" height="32" rx="9" fill="#dce9ee" stroke="none"/>
+<text x="351" y="574" text-anchor="middle" font-weight="700" font-size="20" fill="#15394c">L1</text>
+<text x="395" y="575" text-anchor="start" font-weight="700" font-size="23" fill="#15394c">感知与执行</text>
+<text x="325" y="608" text-anchor="start" font-weight="400" font-size="18" fill="#15394c">压力传感器与执行器  ·  测量压力，调节阀门</text>
+<path d="M423 626v47" stroke="#225d9a" fill="none" stroke-width="2.2" marker-end="url(#a0)"/>
+<path d="M657 675v-47" stroke="#007062" fill="none" stroke-width="2.2" marker-end="url(#a1)"/>
+<text x="407" y="657" text-anchor="end" font-weight="700" font-size="17" fill="#225d9a">阀门动作</text>
+<text x="673" y="657" text-anchor="start" font-weight="700" font-size="17" fill="#007062">物理量变化</text>
+<rect x="305" y="675" width="470" height="91" rx="9" fill="#f1f6f8" stroke="#cbdbe1"/>
+<rect x="324" y="691" width="55" height="32" rx="9" fill="#dce9ee" stroke="none"/>
+<text x="351" y="714" text-anchor="middle" font-weight="700" font-size="20" fill="#15394c">L0</text>
+<text x="395" y="715" text-anchor="start" font-weight="700" font-size="23" fill="#15394c">实际生产过程</text>
+<text x="325" y="748" text-anchor="start" font-weight="400" font-size="18" fill="#15394c">过滤机运行，管路中的流量和压力发生变化</text>
+<rect x="23" y="255" width="242" height="168" rx="9" fill="#f1f9f6" stroke="#9fcac1"/>
+<text x="144" y="291" text-anchor="middle" font-weight="700" font-size="22" fill="#007062">PLM</text>
+<text x="144" y="320" text-anchor="middle" font-weight="400" font-size="17" fill="#556d7a">产品生命周期管理</text>
+<text x="144" y="363" text-anchor="middle" font-weight="400" font-size="18" fill="#15394c">已发布图纸与版次</text>
+<text x="144" y="392" text-anchor="middle" font-weight="400" font-size="18" fill="#15394c">工艺及检验要求</text>
+<rect x="815" y="255" width="242" height="168" rx="9" fill="#f1f9f6" stroke="#9fcac1"/>
+<text x="936" y="291" text-anchor="middle" font-weight="700" font-size="22" fill="#007062">设备档案</text>
+<text x="936" y="320" text-anchor="middle" font-weight="400" font-size="17" fill="#556d7a">本项目的接入示例</text>
+<text x="936" y="363" text-anchor="middle" font-weight="400" font-size="18" fill="#15394c">订单行与设备码</text>
+<text x="936" y="392" text-anchor="middle" font-weight="400" font-size="18" fill="#15394c">实装与批次结果</text>
+<path d="M265 300H303" stroke="#556d7a" fill="none" stroke-width="2.2" stroke-dasharray="6 5" marker-end="url(#a2)"/>
+<path d="M775 300H813" stroke="#556d7a" fill="none" stroke-width="2.2" stroke-dasharray="6 5" marker-end="url(#a2)"/>
+<text x="540" y="821" text-anchor="middle" font-weight="400" font-size="17" fill="#556d7a">按活动分层。虚线为示例接口，左右两侧是协作系统。实际部署可跨层。</text>
+</svg></figure>
+
+<h2>五层各自回答什么问题？</h2>
+<table>
+<thead>
+<tr>
+<th>层级</th>
+<th>ISA-95 活动</th>
+<th>以过滤机测试为例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L4</td>
+<td>Business Planning and Logistics</td>
+<td>企业资源计划（ERP）决定生产多少、何时交付，接收完工和用料反馈。</td>
+</tr>
+<tr>
+<td>L3</td>
+<td>Manufacturing Operations Management</td>
+<td>制造运营管理（MOM）协调生产、质量、维护与库存。制造执行系统（MES）可将 10 台拆成 6 台和 4 台两批测试，记录人员、设备范围和结论。</td>
+</tr>
+<tr>
+<td>L2</td>
+<td>Monitoring and Supervisory Control</td>
+<td>可编程逻辑控制器（PLC）或分布式控制系统（DCS）按测试程序调节、联锁并监视过程。</td>
+</tr>
+<tr>
+<td>L1</td>
+<td>Sensing and Manipulating</td>
+<td>传感器将压力转换为测量信号，执行器接收控制信号并调节阀门。</td>
+</tr>
+<tr>
+<td>L0</td>
+<td>Physical Production Process</td>
+<td>泵运行，流体流经过滤机，管路内的压力和流量实际发生变化。</td>
+</tr>
+</tbody>
+</table>
+<p>层级按活动职责划分。同一套软件可承担多个层级的功能。例如 SCADA（监控与数据采集系统）的实时监控可放在 L2 分析，涉及制造运营的汇总与协调可延伸到 L3。图中箭头表达业务信息流，实际通信路径与网络部署需另行设计。</p>
+<h2>从压力读数到设备档案</h2>
+<p>假设 B02 包含设备 007–010，仅抽测 008。传感器读到 0.32 MPa，控制系统把读数与测试步骤对应起来。制造执行环节还要记录受测设备、所属批次、检验依据与判定，后续才知道这个数字能证明什么。</p>
+<table>
+<thead>
+<tr>
+<th>查询对象</th>
+<th>可以回答</th>
+<th>不可据此推断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>008</td>
+<td>若有逐台采集凭据，可说明 008 的实测值</td>
+<td>设备整个服役期的压力表现</td>
+</tr>
+<tr>
+<td>009</td>
+<td>所属批次为 B02，可查该批结论</td>
+<td>009 也实测得到 0.32 MPa</td>
+</tr>
+<tr>
+<td>生产订单</td>
+<td>可依据报工记录汇总完成数量</td>
+<td>单凭一次读数就认定 10 台已完工、已出货</td>
+</tr>
+</tbody>
+</table>
+<h2>本项目在图中的位置</h2>
+<ul>
+<li><strong>技术依据</strong>　产品生命周期管理（PLM）可提供已发布的图版与工艺要求。订单行需要保存本次实际采用的版本，方便以后查回原图。</li>
+<li><strong>现场事实</strong>　当前工作台由人员维护实装和批次测试结果。将来若接入 MES，应明确由哪一方写入原始结果、哪一方负责更正，保留来源记录标识。</li>
+<li><strong>售后查询</strong>　设备码定位订单行和测试批次。共用资料按行查，批次结果标清范围。当前系统没有逐台自动采集链路，也不能仅凭归档状态认定已发货。</li>
+</ul>
+<p>图中 PLM 和设备档案为本项目的协作示例。ISA-95 重点讨论企业计划与制造运营之间的集成，未要求把这两个系统部署成固定层级。</p>
+<h2>参考与延伸</h2>
+<p>分层依据 <a href="https://www.isa.org/standards/isa-95-series-of-standards">ISA 官方导读</a> 和 <a href="https://webstore.iec.ch/en/publication/6675">IEC 62264-1 公开摘要</a>。示意图按过滤机场景绘制，未复刻标准原图。</p>
+<p><a href="README.md">手册目录</a> · <a href="02-订单与出厂流程.md">订单与出厂流程</a> · <a href="07-业界建模对照与学习指南.md">业界建模对照</a> · <a href="08-开源方案评审.md">开源方案评审</a></p></body></html>
