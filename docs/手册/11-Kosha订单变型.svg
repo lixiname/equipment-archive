@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="500" viewBox="0 0 1080 500" font-family="Microsoft YaHei,PingFang SC,sans-serif" text-anchor="middle" role="img">
+<title>Kosha 复购实验：改规则后，旧变型与设备保留原清单</title>
+<desc>甲乙两单都是 A 版 DN40，先后得到料号 040 和 041。撤回甲单变型后，原设备可查，新设备无法从该变型登记。</desc>
+<defs><marker id="kn" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#c8c7c3"/></marker></defs>
+<rect width="1080" height="500" rx="12" fill="#2d2c2b"/>
+<text x="135" y="43" font-size="18" fill="#dedad4" font-weight="bold">相同的订单选择</text>
+<text x="405" y="43" font-size="18" fill="#dedad4" font-weight="bold">当时生效的规则</text>
+<text x="675" y="43" font-size="18" fill="#dedad4" font-weight="bold">保存的变型与料号</text>
+<text x="945" y="43" font-size="18" fill="#dedad4" font-weight="bold">按设备码查询</text>
+<rect x="24" y="81" width="222" height="80" rx="15" stroke="#855c4b" fill="#351f17" stroke-width="1.5"/>
+<text x="135" y="117" font-size="19" fill="#efb59c" font-weight="bold">甲单 · DN40</text>
+<text x="135" y="144" font-size="16" fill="#eeece9" font-weight="bold">BOM 版次 A</text>
+<rect x="294" y="81" width="222" height="80" rx="15" stroke="#82b5ff" fill="#2d2c2b" stroke-width="1.5"/>
+<text x="405" y="117" font-size="19" fill="#bfd9ff" font-weight="bold">原规则</text>
+<text x="405" y="144" font-size="16" fill="#eeece9" font-weight="bold">DN40 选中 040</text>
+<rect x="564" y="81" width="222" height="80" rx="15" stroke="#12a789" fill="#23413c" stroke-width="1.5"/>
+<text x="675" y="117" font-size="19" fill="#a5f1dd" font-weight="bold">变型 V01</text>
+<text x="675" y="144" font-size="16" fill="#eeece9" font-weight="bold">FT-100-040</text>
+<path d="M247 121H292" stroke="#c8c7c3" stroke-width="2" fill="none" marker-end="url(#kn)"/>
+<path d="M517 121H562" stroke="#c8c7c3" stroke-width="2" fill="none" marker-end="url(#kn)"/>
+<rect x="24" y="251" width="222" height="80" rx="15" stroke="#855c4b" fill="#351f17" stroke-width="1.5"/>
+<text x="135" y="287" font-size="19" fill="#efb59c" font-weight="bold">乙单 · DN40</text>
+<text x="135" y="314" font-size="16" fill="#eeece9" font-weight="bold">BOM 版次 A</text>
+<rect x="294" y="251" width="222" height="80" rx="15" stroke="#82b5ff" fill="#2d2c2b" stroke-width="1.5"/>
+<text x="405" y="287" font-size="19" fill="#bfd9ff" font-weight="bold">改后规则</text>
+<text x="405" y="314" font-size="16" fill="#eeece9" font-weight="bold">DN40 选中 041</text>
+<rect x="564" y="251" width="222" height="80" rx="15" stroke="#12a789" fill="#23413c" stroke-width="1.5"/>
+<text x="675" y="287" font-size="19" fill="#a5f1dd" font-weight="bold">变型 V02</text>
+<text x="675" y="314" font-size="16" fill="#eeece9" font-weight="bold">FT-100-041</text>
+<path d="M247 291H292" stroke="#c8c7c3" stroke-width="2" fill="none" marker-end="url(#kn)"/>
+<path d="M517 291H562" stroke="#c8c7c3" stroke-width="2" fill="none" marker-end="url(#kn)"/>
+<path d="M405 162V248" stroke="#c8c7c3" stroke-width="2" fill="none" marker-end="url(#kn)"/>
+<text x="533" y="212" font-size="16" fill="#bfd9ff" font-weight="bold">交换两个候选件的条件</text>
+<path d="M787 121H832" stroke="#c8c7c3" stroke-width="2" fill="none" marker-end="url(#kn)"/>
+<rect x="834" y="81" width="222" height="80" rx="15" stroke="#12a789" fill="#23413c" stroke-width="1.5"/>
+<text x="945" y="117" font-size="19" fill="#a5f1dd" font-weight="bold">008、009</text>
+<text x="945" y="144" font-size="16" fill="#eeece9" font-weight="bold">均登记为 040</text>
+<path d="M945 162V248" stroke="#c8c7c3" stroke-width="2" fill="none" marker-end="url(#kn)"/>
+<rect x="834" y="251" width="222" height="80" rx="15" stroke="#12a789" fill="#23413c" stroke-width="1.5"/>
+<text x="945" y="287" font-size="19" fill="#a5f1dd" font-weight="bold">撤回 V01 后</text>
+<text x="945" y="314" font-size="16" fill="#eeece9" font-weight="bold">两台仍查到 040</text>
+<path d="M28 369H1052" stroke="#66615c"/>
+<text x="540" y="413" font-size="20" fill="#efb59c" font-weight="bold">撤回 V01 后，尝试用它登记 010，系统拒绝新增（HTTP 409）。</text>
+<text x="540" y="460" font-size="18" fill="#f4f2ec" font-weight="bold">V01 与 V02 是两份独立变型。两张订单引用的 BOM 版次始终是 A。</text>
+</svg>

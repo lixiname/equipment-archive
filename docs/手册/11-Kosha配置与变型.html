@@ -1,0 +1,229 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kosha 配置与变型</title>
+<style>*{box-sizing:border-box}body{font:16px/1.8 "Microsoft YaHei",sans-serif;color:#15394c;max-width:1140px;padding:18px 24px;margin:auto}h1{font-size:28px}h2{font-size:21px;color:#007062;margin-top:32px}figure{overflow:auto;margin:0}svg{width:100%;min-width:800px;height:auto;display:block}table{width:100%;border-collapse:collapse}th,td{padding:10px;text-align:left;vertical-align:top;border-bottom:1px solid #d3e0e4}th{background:#eef5f7}a{color:#225d9a}li{margin:8px 0}@media(max-width:640px){body{padding:12px;font-size:15px}h1{font-size:22px}td,th{padding:5px;overflow-wrap:anywhere}}@media print{svg{min-width:0}figure,tr{break-inside:avoid}h2{break-after:avoid}}code{overflow-wrap:anywhere}td:first-child{min-width:6em}table{font-size:15px}h1{line-height:1.45}article{overflow:auto}table{min-width:650px}</style><body><h1>11　Kosha：同样选 DN40，为什么两单用了不同的零件？</h1>
+<p><strong>案例 01　轻量级 PLM · 产品配置与变型</strong>　<a href="10-业界方案研究框架.md">研究框架</a></p>
+<p><strong>结论</strong>　同一型号、同一 BOM 版次、相同的客户选项，仍可能得到不同的物料清单。决定结果的还有当时生效的选件规则。对我们的过滤机业务，首先要能查回本单定稿的图版和配置，再由生产独立核实实际装配。</p>
+<h2>1　先看一个复购实验</h2>
+<p>在独立的 Kosha 测试库中创建过滤机 FT-100-000。模拟三种口径 DN25、DN40、DN50，对应三个候选料号。为隔离变量，只改 DN40 和 DN50 的选件映射，BOM 始终为 A 版。料号尾数只作标识，模拟数据不代表真实法兰兼容性。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" width="1080" height="500" viewBox="0 0 1080 500" font-family="Microsoft YaHei,PingFang SC,sans-serif" text-anchor="middle" role="img">
+<title>Kosha 复购实验：改规则后，旧变型与设备保留原清单</title>
+<desc>甲乙两单都是 A 版 DN40，先后得到料号 040 和 041。撤回甲单变型后，原设备可查，新设备无法从该变型登记。</desc>
+<defs><marker id="kn" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#c8c7c3"/></marker></defs>
+<rect width="1080" height="500" rx="12" fill="#2d2c2b"/>
+<text x="135" y="43" font-size="18" fill="#dedad4" font-weight="bold">相同的订单选择</text>
+<text x="405" y="43" font-size="18" fill="#dedad4" font-weight="bold">当时生效的规则</text>
+<text x="675" y="43" font-size="18" fill="#dedad4" font-weight="bold">保存的变型与料号</text>
+<text x="945" y="43" font-size="18" fill="#dedad4" font-weight="bold">按设备码查询</text>
+<rect x="24" y="81" width="222" height="80" rx="15" stroke="#855c4b" fill="#351f17" stroke-width="1.5"/>
+<text x="135" y="117" font-size="19" fill="#efb59c" font-weight="bold">甲单 · DN40</text>
+<text x="135" y="144" font-size="16" fill="#eeece9" font-weight="bold">BOM 版次 A</text>
+<rect x="294" y="81" width="222" height="80" rx="15" stroke="#82b5ff" fill="#2d2c2b" stroke-width="1.5"/>
+<text x="405" y="117" font-size="19" fill="#bfd9ff" font-weight="bold">原规则</text>
+<text x="405" y="144" font-size="16" fill="#eeece9" font-weight="bold">DN40 选中 040</text>
+<rect x="564" y="81" width="222" height="80" rx="15" stroke="#12a789" fill="#23413c" stroke-width="1.5"/>
+<text x="675" y="117" font-size="19" fill="#a5f1dd" font-weight="bold">变型 V01</text>
+<text x="675" y="144" font-size="16" fill="#eeece9" font-weight="bold">FT-100-040</text>
+<path d="M247 121H292" stroke="#c8c7c3" stroke-width="2" fill="none" marker-end="url(#kn)"/>
+<path d="M517 121H562" stroke="#c8c7c3" stroke-width="2" fill="none" marker-end="url(#kn)"/>
+<rect x="24" y="251" width="222" height="80" rx="15" stroke="#855c4b" fill="#351f17" stroke-width="1.5"/>
+<text x="135" y="287" font-size="19" fill="#efb59c" font-weight="bold">乙单 · DN40</text>
+<text x="135" y="314" font-size="16" fill="#eeece9" font-weight="bold">BOM 版次 A</text>
+<rect x="294" y="251" width="222" height="80" rx="15" stroke="#82b5ff" fill="#2d2c2b" stroke-width="1.5"/>
+<text x="405" y="287" font-size="19" fill="#bfd9ff" font-weight="bold">改后规则</text>
+<text x="405" y="314" font-size="16" fill="#eeece9" font-weight="bold">DN40 选中 041</text>
+<rect x="564" y="251" width="222" height="80" rx="15" stroke="#12a789" fill="#23413c" stroke-width="1.5"/>
+<text x="675" y="287" font-size="19" fill="#a5f1dd" font-weight="bold">变型 V02</text>
+<text x="675" y="314" font-size="16" fill="#eeece9" font-weight="bold">FT-100-041</text>
+<path d="M247 291H292" stroke="#c8c7c3" stroke-width="2" fill="none" marker-end="url(#kn)"/>
+<path d="M517 291H562" stroke="#c8c7c3" stroke-width="2" fill="none" marker-end="url(#kn)"/>
+<path d="M405 162V248" stroke="#c8c7c3" stroke-width="2" fill="none" marker-end="url(#kn)"/>
+<text x="533" y="212" font-size="16" fill="#bfd9ff" font-weight="bold">交换两个候选件的条件</text>
+<path d="M787 121H832" stroke="#c8c7c3" stroke-width="2" fill="none" marker-end="url(#kn)"/>
+<rect x="834" y="81" width="222" height="80" rx="15" stroke="#12a789" fill="#23413c" stroke-width="1.5"/>
+<text x="945" y="117" font-size="19" fill="#a5f1dd" font-weight="bold">008、009</text>
+<text x="945" y="144" font-size="16" fill="#eeece9" font-weight="bold">均登记为 040</text>
+<path d="M945 162V248" stroke="#c8c7c3" stroke-width="2" fill="none" marker-end="url(#kn)"/>
+<rect x="834" y="251" width="222" height="80" rx="15" stroke="#12a789" fill="#23413c" stroke-width="1.5"/>
+<text x="945" y="287" font-size="19" fill="#a5f1dd" font-weight="bold">撤回 V01 后</text>
+<text x="945" y="314" font-size="16" fill="#eeece9" font-weight="bold">两台仍查到 040</text>
+<path d="M28 369H1052" stroke="#66615c"/>
+<text x="540" y="413" font-size="20" fill="#efb59c" font-weight="bold">撤回 V01 后，尝试用它登记 010，系统拒绝新增（HTTP 409）。</text>
+<text x="540" y="460" font-size="18" fill="#f4f2ec" font-weight="bold">V01 与 V02 是两份独立变型。两张订单引用的 BOM 版次始终是 A。</text>
+</svg></figure>
+<article><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>观察到的结果</th>
+<th>能说明什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>甲单 SO-01 选 DN40，保存变型并登记 FT-008、FT-009</td>
+<td>FT-100-000-V01，清单包含 FT-100-040</td>
+<td>两个序列号可以共用同一订单变型</td>
+</tr>
+<tr>
+<td>修改 BOM 行条件，再给乙单 SO-02 选择 DN40</td>
+<td>FT-100-000-V02，清单包含 FT-100-041</td>
+<td>即使 BOM 版次仍为 A，规则改变也会改变选件结果</td>
+</tr>
+<tr>
+<td>重新读取 V01</td>
+<td>仍为 FT-100-040</td>
+<td>查询旧单读取保存的结果</td>
+</tr>
+<tr>
+<td>撤回 V01，尝试从它登记 FT-010</td>
+<td>HTTP 409，拒绝登记</td>
+<td>撤回限制后续使用</td>
+</tr>
+<tr>
+<td>按 FT-008、FT-009 分别查 As-Built 视图</td>
+<td>两次均返回 FT-100-040</td>
+<td>撤回后仍能查询已登记设备的清单</td>
+</tr>
+</tbody>
+</table></article>
+<p><strong>证据边界</strong>　这次实验验证了软件保存与读取的值。两台设备的清单都从 V01 带入，现场没有发生真实扫码或装配。若 FT-008 临时换件，仍须另外核对批准文件与执行记录。</p>
+<h2>2　它把配置过程拆成哪几个判断？</h2>
+<p>以同一个过滤机产品为例。研发先定义选项和候选件，业务人员尝试组合，工程人员依据已发布的 BOM 保存本次选择，生产再按序列号登记设备。</p>
+<article><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>业务问题</th>
+<th>对象与行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>定义选项</td>
+<td>客户能选什么？</td>
+<td>Option 是口径，Choice 是 DN25、DN40 等允许值。每个已定义选项需要一个有效选择</td>
+</tr>
+<tr>
+<td>组合约束</td>
+<td>这些选项能同时成立吗？</td>
+<td>Constraint 表达“选了 X 就必须符合 Y”，冲突时返回原因</td>
+</tr>
+<tr>
+<td>行生效条件</td>
+<td>这次应使用哪几个料号？</td>
+<td>Line Rule 决定每个候选 BOM 行是否保留。父项未选中时，整棵子树一起排除</td>
+</tr>
+<tr>
+<td>保存变型</td>
+<td>这张订单最终选了什么？</td>
+<td>Variant 保存选项、BOM 身份及版次、解析后的清单和订单参考号</td>
+</tr>
+<tr>
+<td>登记单机</td>
+<td>哪几台根据这套配置登记？</td>
+<td>Machine Build 有独立序列号，可引用变型，并保存自己的清单</td>
+</tr>
+</tbody>
+</table></article>
+<p><strong>最容易混淆的是第二步和第三步。</strong> 例如“选择 11 kW 必须搭配 415 V”用于判定组合是否合法，“选了 415 V 才加入某电缆”用于决定物料。前者可以在没有完整 BOM 的情况下独立落地。示例电压限制来自项目测试夹具，不能作为实际电气选型依据。</p>
+<p>在 <a href="https://github.com/kishor-desarda/Kosha/blob/566d2c755c67de1dee192df65f9315a14794e7e4/web/js/config.js#L76-L105">Kosha 配置界面源码</a>中，用户可以预览选件结果并查看冲突原因。正式保存入口要求组合允许、具备工程权限、数据源为已发布 BOM。服务端在<a href="https://github.com/kishor-desarda/Kosha/blob/566d2c755c67de1dee192df65f9315a14794e7e4/server/kosha/configurator.py#L420-L441">保存时重新解析</a>。若工作版预览后设计发生变化，应考虑在正式确认前显示清单差异。</p>
+<h3>规则本身也要验收</h3>
+<p>上游<a href="https://github.com/kishor-desarda/Kosha/blob/566d2c755c67de1dee192df65f9315a14794e7e4/server/tests/test_config_api.py#L66-L104">配置接口测试</a>构造了 3 种功率 × 2 种电压 × 2 种密封材料，共 12 种组合。限制其中一种功率只能搭配一种电压后，10 种允许、2 种受阻。一个只在被禁组合中才出现的候选零件因此被识别为永远选不到。新增颜色选项却不影响清单时，系统给出提示。</p>
+<p>可借鉴的检查包括：有没有永远选不到的零件？是否出现空总成？选项变化有没有改变预期物料？颜色可能只影响工艺，所以“清单相同”需要人工解释。该版本的<a href="https://github.com/kishor-desarda/Kosha/blob/566d2c755c67de1dee192df65f9315a14794e7e4/server/kosha/configurator.py#L337-L407">全组合检查</a>在过滤前计算组合总数，上限为 5,000。该限制针对批量检查，不应解读为订单容量。</p>
+<h2>3　为什么 V01 和 V02 不能直接映射为我们的基线版本？</h2>
+<article><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>Kosha 订单变型</th>
+<th>本项目配置基线版本</th>
+<th>本项目订单行实装</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>身份</td>
+<td>按产品分配变型编号</td>
+<td>型号下的一套命名方案及其第几次修订</td>
+<td>某一次订购中生产确认的配置</td>
+</tr>
+<tr>
+<td>来源</td>
+<td>有效选择与已发布 BOM 的解析结果</td>
+<td>从研发及制造资料齐备的来源订单行提炼</td>
+<td>生产对照本次实物核实</td>
+</tr>
+<tr>
+<td>内容</td>
+<td>当次选项、入选物料与数量等</td>
+<td>允许复用的制造参数子集及已选图版</td>
+<td>按订单行共用的实际参数</td>
+</tr>
+<tr>
+<td>变化</td>
+<td>新存一份产生新编号，可撤回</td>
+<td>同一方案再次批准产生新版本</td>
+<td>归档后如需更正，先按流程解锁</td>
+</tr>
+<tr>
+<td>能回答</td>
+<td>当时选的是什么？</td>
+<td>当时参考了哪套方案？</td>
+<td>出厂实际装了什么？前提是本行同配</td>
+</tr>
+</tbody>
+</table></article>
+<p><a href="https://github.com/kishor-desarda/Kosha/blob/566d2c755c67de1dee192df65f9315a14794e7e4/server/kosha/configurator.py#L411-L418">编号函数</a>按产品已有最大编号递增。V01 与 V02 可以来自不同客户、不同订单。只凭编号无法推断 V02 取代了 V01。订单参考号是文本字段，<a href="https://github.com/kishor-desarda/Kosha/blob/566d2c755c67de1dee192df65f9315a14794e7e4/server/kosha/migrations/m20261014_1200_options_variants.py">表结构</a>也未将它约束为唯一订单行。仅凭“每单一个变型”的操作习惯，不能推导数据库一对一关系。</p>
+<p>本项目<a href="../../apps/api/src/business/catalog.ts">批准和选用基线</a>分别记录来源订单行与起始版本，选用时不会自动确认实装。<strong>建议保留这两个方向的引用。</strong> 项目真正需要补充的可能是“客户定稿时确认的参数”，不能直接用参考方案或出厂实装代替。</p>
+<h2>4　哪些关系和事务边界值得借鉴？</h2>
+<article><table>
+<thead>
+<tr>
+<th>观察点</th>
+<th>源码事实</th>
+<th>对我们的启发</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>规则绑定</td>
+<td>规则按顶层产品、父项、子项定位，未把 BOM 版次纳入唯一键</td>
+<td>若同一父项下同料在两个位置适用条件不同，需先验证位置粒度。配置规则变更应有独立依据</td>
+</tr>
+<tr>
+<td>历史读取</td>
+<td>变型保存选择和解析结果，入选行带规则文本</td>
+<td>查回结果不等于能重演全部决策。若要说明其他选项为何被拒绝，还需完整的规则版本与约束</td>
+</tr>
+<tr>
+<td>保存事务</td>
+<td><a href="https://github.com/kishor-desarda/Kosha/blob/566d2c755c67de1dee192df65f9315a14794e7e4/server/kosha/configurator.py#L420-L441">save_variant</a>在显式写事务之前计算组合，事务内分配编号、写入变型与审计</td>
+<td>本项目若允许多人改规则，建议在确认时检查依据版本。并发改规则的实际结果本轮未测</td>
+</tr>
+<tr>
+<td>设备登记</td>
+<td><a href="https://github.com/kishor-desarda/Kosha/blob/566d2c755c67de1dee192df65f9315a14794e7e4/server/kosha/machines.py#L67-L128">create</a>读取变型或已发布 BOM，保存设备与清单</td>
+<td>若工厂允许替代，应标明哪些值来自设计、哪些经现场确认</td>
+</tr>
+<tr>
+<td>单机偏离</td>
+<td><a href="https://github.com/kishor-desarda/Kosha/blob/566d2c755c67de1dee192df65f9315a14794e7e4/server/kosha/machines.py#L160-L179">deviations_for 与 as_built_rows</a>按序列号、涉及物料与状态筛选偏离记录，附到清单行</td>
+<td>允许 008 换件、008 确已换件是两件事。关联偏离说明本身不会把原清单的料号替换成实际装入件</td>
+</tr>
+</tbody>
+</table></article>
+<h2>5　对当前项目的取舍</h2>
+<ul>
+<li><strong>直接借鉴</strong>　将“选择是否合法”和“本单采用什么”分开解释。保存时校验，查询历史时读原先确认的内容。</li>
+<li><strong>简化借鉴</strong>　沿用订单行与文档版本引用。若定稿参数目前散落在备注中，先试点口径、材质、接口形式，分别展示客户定稿值、参考方案值与生产确认值。</li>
+<li><strong>暂缓引入</strong>　完整候选 BOM、全组合枚举、独立订单变型表。只有同一订单行需要多次独立发布、保留历史定稿或分范围下发时，再评估单独的配置版本对象。</li>
+<li><strong>不直接采用</strong>　按设计清单自动认定单机实装。当前同一行假设整行同配，若 008 与 009 实装不同，应优先核实差异范围，不能用测试批次代替装配关系。</li>
+</ul>
+<p><strong>下一案例的验证问题</strong>　客户把 DN25 改成 DN40，订单中原尺寸图仍在。系统怎样识别哪些引用需要重新核对？可用这笔订单继续对照 Keel PLM 的需求复核，或先用 DocDokuPLM 研究配置到实例的映射。</p>
+<h2>6　核查范围与复验办法</h2>
+<p>固定版本 <a href="https://github.com/kishor-desarda/Kosha/tree/566d2c755c67de1dee192df65f9315a14794e7e4">Kosha 566d2c7</a>。阅读<a href="https://github.com/kishor-desarda/Kosha/blob/566d2c755c67de1dee192df65f9315a14794e7e4/docs/options-and-variants.md">操作手册</a>、配置器、迁移、前端及设备登记代码。使用本机临时 SQLite 库和仅监听回环地址的测试服务。没有连接本项目业务库，未做浏览器全流程或并发验收。</p>
+<ol>
+<li>在上游 server 目录按项目要求准备 Python 环境，确保 sdk/python 可导入，运行 <code>python -m pytest -q tests/test_configrules.py tests/test_config_api.py tests/test_bom_views_api.py</code>。本轮 15 项通过。三份测试分别覆盖<a href="https://github.com/kishor-desarda/Kosha/blob/566d2c755c67de1dee192df65f9315a14794e7e4/server/tests/test_configrules.py">表达式解析</a>、<a href="https://github.com/kishor-desarda/Kosha/blob/566d2c755c67de1dee192df65f9315a14794e7e4/server/tests/test_config_api.py">配置与订单变型</a>、<a href="https://github.com/kishor-desarda/Kosha/blob/566d2c755c67de1dee192df65f9315a14794e7e4/server/tests/test_bom_views_api.py">BOM 视图与单机登记</a>。</li>
+<li>另用空库建立顶层产品 FT-100-000，三行各 1 件，料号尾号依次为 025、040、041。选项 PORT 取 DN25、DN40、DN50。三行初始条件依次为 PORT = DN25、PORT = DN40、PORT = DN50，发布 A 版。</li>
+<li>依第 1 节操作，第二次保存前仅交换 040 和 041 两行的生效条件。比对两次返回的 revision、choice、lines，再撤回第一份变型，检查新增设备响应与原设备清单。该独立实验与上游 15 项测试分开计数。</li>
+</ol>
+<p><a href="README.md">手册目录</a> · <a href="10-业界方案研究框架.md">研究框架</a> · <a href="08-开源方案评审.md">开源方案评审</a></p></body></html>
