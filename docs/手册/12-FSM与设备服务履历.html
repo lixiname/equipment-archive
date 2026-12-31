@@ -1,0 +1,100 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FSM 现场服务管理与设备服务履历</title>
+<style>*{box-sizing:border-box}body{font:16px/1.8 "Microsoft YaHei",sans-serif;color:#15394c;max-width:1140px;padding:18px 24px;margin:auto}h1{font-size:28px}h2{font-size:21px;color:#007062;margin-top:32px}figure{overflow:auto;margin:0}svg{width:100%;min-width:800px;height:auto;display:block}table{width:100%;border-collapse:collapse}th,td{padding:10px;text-align:left;vertical-align:top;border-bottom:1px solid #d3e0e4}th{background:#eef5f7}a{color:#225d9a}li{margin:8px 0}@media(max-width:640px){body{padding:12px;font-size:15px}h1{font-size:22px}td,th{padding:5px;overflow-wrap:anywhere}}@media print{svg{min-width:0}figure,tr{break-inside:avoid}h2{break-after:avoid}}</style><body><h1>12　FSM 现场服务管理与设备服务履历</h1>
+<p><strong>FSM（Field Service Management，现场服务管理）</strong> 负责组织现场作业，包括创建工单、安排人员与时间、现场执行和结果记录。Installed Base（已交付设备档案）提供被服务设备的身份与历史。两者通过设备唯一标识关联。</p>
+<p><strong>项目定位</strong>　这是第 10 篇 Installed Base 研究方向的延伸。当前工作台可按设备码查出厂配件与批次测试结果。下图描述未来协作方案，尚未接入售后工单系统。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 460" width="1080" height="460" role="img" text-anchor="middle" font-family="Microsoft YaHei,PingFang SC,sans-serif">
+<title>设备档案与现场服务工单的协作示例</title>
+<desc>服务请求按需派工。现场工程师调取设备档案，确认换件后按设备回传记录。保留出厂实装，追加服务履历。</desc>
+<defs><marker id="tip" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L7 4L0 8Z" fill="#c4bfba"/></marker></defs>
+<rect width="1080" height="460" rx="12" fill="#2d2c2b"/>
+<path d="M227 94H414" fill="none" stroke="#c4bfba" stroke-width="1.7" marker-end="url(#tip)"/>
+<path d="M665 94H839" fill="none" stroke="#c4bfba" stroke-width="1.7" marker-end="url(#tip)"/>
+<path d="M455 316V137" fill="none" stroke="#c4bfba" stroke-width="1.7" marker-end="url(#tip)"/>
+<path d="M945 132V344Q945 354 935 354H705" fill="none" stroke="#c4bfba" stroke-width="1.7" marker-end="url(#tip)"/>
+<rect x="27" y="56" width="200" height="76" rx="17" fill="#351f17" stroke="#805947" stroke-width="1.5"/><text x="127" y="100" font-size="20" fill="#efb59c" font-weight="bold">服务请求</text>
+<rect x="415" y="56" width="250" height="76" rx="17" fill="#351f17" stroke="#805947" stroke-width="1.5"/><text x="540" y="100" font-size="20" fill="#efb59c" font-weight="bold">FSM 现场服务工单</text>
+<rect x="842" y="56" width="208" height="76" rx="17" fill="#351f17" stroke="#805947" stroke-width="1.5"/><text x="946" y="100" font-size="20" fill="#efb59c" font-weight="bold">现场维修确认</text>
+<rect x="378" y="316" width="324" height="76" rx="17" fill="#29413c" stroke="#00927b" stroke-width="1.5"/><text x="540" y="360" font-size="20" fill="#fff" font-weight="bold">设备档案 · Installed Base</text>
+<rect x="265" y="75" width="110" height="38" rx="17" fill="#2d2c2b" stroke="#82b5ff" stroke-width="1.5"/><text x="320" y="100" font-size="17" fill="#f0c3a9" font-weight="bold">按需派工</text>
+<rect x="687" y="75" width="130" height="38" rx="17" fill="#2d2c2b" stroke="#82b5ff" stroke-width="1.5"/><text x="752" y="100" font-size="17" fill="#f0c3a9" font-weight="bold">执行与记录</text>
+<rect x="305" y="206" width="300" height="38" rx="17" fill="#2d2c2b" stroke="#82b5ff" stroke-width="1.5"/><text x="455" y="231" font-size="17" fill="#f0c3a9" font-weight="bold">设备码、出厂配置、历次服务</text>
+<rect x="841" y="206" width="208" height="38" rx="17" fill="#2d2c2b" stroke="#82b5ff" stroke-width="1.5"/><text x="945" y="231" font-size="17" fill="#f0c3a9" font-weight="bold">工单号、设备码</text>
+<rect x="827" y="260" width="236" height="38" rx="17" fill="#2d2c2b" stroke="#82b5ff" stroke-width="1.5"/><text x="945" y="285" font-size="17" fill="#f0c3a9" font-weight="bold">拆下件、装入件、时间</text>
+<text x="540" y="434" font-size="18" fill="#efefea">换件确认后追加服务履历，保留原始出厂配置。仅领料或派工不改变在役记录。</text></svg></figure>
+
+<h2>一次报修为什么可能有两张工单？</h2>
+<p>假设客户反馈过滤机 009 异响。客服记录一条服务请求（Service Request / Case）。若电话指导即可解决，直接记录处理结论。若需要到场，首次派工诊断，第二次派工换件。两张工单（Work Order）关联同一请求和设备。定期保养也可以按服务计划创建工单。</p>
+<table>
+<thead>
+<tr>
+<th>时点</th>
+<th>业务事实</th>
+<th>009 的档案应如何显示</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>出厂</td>
+<td>生产核实原装电机 A</td>
+<td>出厂实装（As-Built）为 A</td>
+</tr>
+<tr>
+<td>首次上门</td>
+<td>工程师确认异响，建议换 B</td>
+<td>新增诊断记录，尚未确认换件</td>
+</tr>
+<tr>
+<td>备件出库</td>
+<td>仓库发出 B</td>
+<td>可以查到领料，不能据此认定已装入</td>
+</tr>
+<tr>
+<td>再次上门</td>
+<td>工程师确认拆下 A、装入 B</td>
+<td>追加换件记录，在役配置（As-Maintained）显示 B 和确认日期，保留出厂值 A</td>
+</tr>
+</tbody>
+</table>
+<p>如果客户曾自行维修且记录不全，应注明“最后确认于某日”，选件前再核对实物。同一订单行的 008 不受 009 换件影响。</p>
+<h2>各系统分别维护什么？</h2>
+<table>
+<thead>
+<tr>
+<th>责任方（建议）</th>
+<th>维护内容</th>
+<th>协作边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CRM 或客服入口</td>
+<td>客户、联系人、报修描述、处理结论</td>
+<td>指定一处维护服务请求，其他系统引用请求编号</td>
+</tr>
+<tr>
+<td>设备档案系统</td>
+<td>设备标识、出厂实装、技术图版、已确认的服务履历</td>
+<td>按设备查阅，以确认事件更新在役视图</td>
+</tr>
+<tr>
+<td>FSM</td>
+<td>服务工单、预约派工、现场作业、换件确认</td>
+<td>每次作业指明实际涉及的设备，多台同修时按明细区分</td>
+</tr>
+<tr>
+<td>ERP / WMS</td>
+<td>备件库存、出入库与成本</td>
+<td>区分领用、退库与实际装入</td>
+</tr>
+</tbody>
+</table>
+<h2>最小接入范围与验收</h2>
+<p>先让工单能凭设备码调出出厂档案，再让档案能按设备查回工单。待现场能稳定记录换件事实后，再生成在役配置。客户归属变更、安装地点、保修与服务权益（Entitlement）、停用和报废可分期研究。</p>
+<ul>
+<li><strong>身份匹配</strong>　回传事件包含来源系统、事件编号、工单号、设备标识、部件位置、拆下件、装入件、实际生效时间和确认人。设备无法匹配时进入待核实清单。</li>
+<li><strong>重复与更正</strong>　同一来源的同一事件重复回传只计一次。更正应保留原记录及更正依据。较早发生的事件迟到时，不能直接覆盖较新的已确认状态。</li>
+<li><strong>验收反例</strong>　同一工单涉及 008 和 009，仅 009 换件。重复发送确认事件后，009 仍只有一次换件，008 保持原值，两台的出厂档案均不变。</li>
+</ul>
+<h2>业界参考</h2>
+<p><a href="https://learn.microsoft.com/zh-cn/dynamics365/field-service/service-history">Microsoft Dynamics 365 Field Service 的资产服务历史</a>展示了如何把客户资产关联到工单中的具体作业事件，并据此归集相关产品、服务与任务。上文的系统分工和回传字段是本项目建议。</p>
+<p><a href="README.md">手册目录</a> · <a href="10-业界方案研究框架.md">四领域研究框架</a> · <a href="09-ISA-95制造系统分层.md">制造系统信息流</a></p></body></html>
