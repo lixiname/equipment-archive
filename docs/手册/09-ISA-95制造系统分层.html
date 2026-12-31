@@ -1,5 +1,6 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>制造系统信息流与 ISA-95 分层</title>
 <style>*{box-sizing:border-box}body{font:16px/1.8 "Microsoft YaHei",sans-serif;color:#15394c;max-width:1140px;padding:18px 24px;margin:auto}h1{font-size:28px}h2{font-size:21px;color:#007062;margin-top:32px}figure{overflow:auto;margin:0}svg{width:100%;min-width:800px;height:auto;display:block}table{width:100%;border-collapse:collapse}th,td{padding:10px;text-align:left;vertical-align:top;border-bottom:1px solid #d3e0e4}th{background:#eef5f7}a{color:#225d9a}li{margin:8px 0}@media(max-width:640px){body{padding:12px;font-size:15px}h1{font-size:22px}td,th{padding:5px;overflow-wrap:anywhere}}@media print{svg{min-width:0}figure,tr{break-inside:avoid}h2{break-after:avoid}}</style><body><h1>09　制造系统信息流与 ISA-95 分层</h1>
+<h2>生产现场：从工单到运行数据</h2>
 <figure><svg xmlns="http://www.w3.org/2000/svg" width="1080" height="592" viewBox="0 0 1080 592" role="img" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-weight="700" text-anchor="middle" fill="#edb49d">
 <title>ERP、PLM、MES 与生产现场的信息流</title>
 <desc>ERP 下达生产任务并接收 MES 报工。PLM 提供技术依据。MES 与 SCADA 交换生产指令和现场数据，SCADA 通过 PLC 控制生产设备并采集运行数据。</desc>
@@ -33,6 +34,42 @@
 <p><strong>从 MES 开始读。</strong> ERP 告诉车间生产什么、生产多少，PLM 提供按哪版图纸、用哪些物料、遵循什么工艺的依据。MES 把生产任务转成现场指令，并将实际用料、工时和完工数量反馈给 ERP。</p>
 <p><strong>沿现场数据往回看。</strong> 以过滤机测试为例，SCADA 采集设备运行数据，MES 将读数与任务、设备或批次对应起来。图中省略中间通信环节，实际信号可以经 PLC 或采集网关传递。</p>
 <p>这是一个系统协作示例。小型工厂可以由同一套软件承担多项职责，也可以人工报工。判断实际覆盖范围时，先问每条箭头上的信息由谁产生、谁确认、谁使用。</p>
+<h2>专业系统协同：从客户订单到设备档案</h2>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 910" width="1040" height="910" role="img" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-weight="700" text-anchor="middle" fill="#edb49d">
+<title>专业系统协同：从客户订单到设备档案</title>
+<desc>CRM 与 ERP 交换客户和订单信息，PLM 向 ERP 和 MES 提供设计依据。ERP 下达工单并接收报工，WMS 协调库存与领料，QMS 返回检验结果，MES 将实装记录传给设备档案与售后系统。</desc>
+<defs><marker id="collabArrow" markerWidth="14" markerHeight="14" refX="10" refY="7" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M4 1L10 7L4 13" fill="none" stroke="#c6c3bf" stroke-width="1.6"/></marker></defs>
+<rect width="1040" height="910" fill="#2d2c2b"/>
+<g fill="none" stroke="#aba8a4" stroke-width="1.6" marker-end="url(#collabArrow)">
+<path d="M368 121V231Q368 241 378 241H481Q491 241 491 251V263" marker-start="url(#collabArrow)"/>
+<path d="M743 112V132Q743 142 733 142H593Q583 142 583 152V263"/>
+<path d="M851 112V511"/>
+<path d="M491 370V381Q491 391 481 391H128Q118 391 118 401V790" marker-start="url(#collabArrow)"/>
+<path d="M583 370V480Q583 490 593 490H747Q757 490 757 500V511" marker-start="url(#collabArrow)"/>
+<path d="M216 790V650Q216 640 226 640H723Q733 640 733 630V619" marker-start="url(#collabArrow)"/>
+<path d="M804 610V660Q804 670 794 670H532Q522 670 522 680V790"/>
+<path d="M874 619V790" marker-start="url(#collabArrow)"/>
+</g>
+<rect x="225" y="22" width="286" height="90" rx="24" fill="#351f17" stroke="#59463d" stroke-width="1.5"/><text x="368" y="74" font-size="21">CRM 客户关系管理</text>
+<rect x="635" y="22" width="324" height="90" rx="24" fill="#351f17" stroke="#59463d" stroke-width="1.5"/><text x="797" y="74" font-size="21">PLM 产品生命周期管理</text>
+<rect x="399" y="271" width="276" height="90" rx="24" fill="#351f17" stroke="#59463d" stroke-width="1.5"/><text x="537" y="323" font-size="21">ERP 企业资源计划</text>
+<rect x="663" y="520" width="282" height="90" rx="24" fill="#351f17" stroke="#59463d" stroke-width="1.5"/><text x="804" y="572" font-size="21">MES 制造执行系统</text>
+<rect x="22" y="799" width="292" height="90" rx="24" fill="#351f17" stroke="#59463d" stroke-width="1.5"/><text x="168" y="851" font-size="21">WMS 仓储管理系统</text>
+<rect x="373" y="799" width="298" height="90" rx="24" fill="#351f17" stroke="#59463d" stroke-width="1.5"/><text x="522" y="851" font-size="21">设备档案与售后系统</text>
+<rect x="731" y="799" width="286" height="90" rx="24" fill="#351f17" stroke="#59463d" stroke-width="1.5"/><text x="874" y="851" font-size="21">QMS 质量管理系统</text>
+<rect x="300" y="171" width="136" height="40" rx="20" fill="#2d2c2b" stroke="#82b5ff" stroke-width="1.5"/><text x="368" y="198" font-size="18">客户、订单</text>
+<rect x="465" y="171" width="236" height="40" rx="20" fill="#2d2c2b" stroke="#82b5ff" stroke-width="1.5"/><text x="583" y="198" font-size="18">物料、BOM、工程变更</text>
+<rect x="734" y="296" width="234" height="40" rx="20" fill="#2d2c2b" stroke="#82b5ff" stroke-width="1.5"/><text x="851" y="323" font-size="18">图纸、工艺、技术要求</text>
+<rect x="443" y="421" width="280" height="40" rx="20" fill="#2d2c2b" stroke="#82b5ff" stroke-width="1.5"/><text x="583" y="448" font-size="18">生产工单、实际用料、报工</text>
+<rect x="39" y="545" width="158" height="40" rx="20" fill="#2d2c2b" stroke="#82b5ff" stroke-width="1.5"/><text x="118" y="572" font-size="18">库存、出入库</text>
+<rect x="147" y="699" width="138" height="40" rx="20" fill="#2d2c2b" stroke="#82b5ff" stroke-width="1.5"/><text x="216" y="726" font-size="18">备料、领料</text>
+<rect x="463" y="699" width="118" height="40" rx="20" fill="#2d2c2b" stroke="#82b5ff" stroke-width="1.5"/><text x="522" y="726" font-size="18">出厂实装</text>
+<rect x="765" y="699" width="218" height="40" rx="20" fill="#2d2c2b" stroke="#82b5ff" stroke-width="1.5"/><text x="874" y="726" font-size="18">检验任务、质量结果</text>
+</svg></figure>
+<p>以一笔过滤机订单为例，CRM 与 ERP 交换客户和订单信息。PLM 把物料、物料清单（BOM）和工程变更传给 ERP，同时向 MES 提供图纸、工艺和技术要求。</p>
+<p>ERP 向 MES 下达工单，MES 回传实际用料和报工信息。仓储管理系统（WMS）与 ERP 核对库存和出入库，与 MES 协调备料、领料。MES 发起检验任务，质量管理系统（QMS）返回检验结果。</p>
+<p>售后查 009 号机时，需要知道它出厂时装了什么。左下方的库存记录可以说明领用了多少件，右上方的图纸可以说明设计要求，最终还要沿“出厂实装”这条线查装配依据。</p>
+<p>图中箭头表示一种可选的业务分工。双向箭头表示双方互传信息，具体字段各有维护方。当前项目由人员登记实装与测试结果，图中的跨系统接口尚未接入。</p>
 <h2>补充参考：ISA-95 的五层活动</h2>
 <p><strong>读图时沿两条路径走。</strong> 向下看一笔生产计划怎样落实到阀门动作，向上看一次压力变化怎样成为测试记录。两侧虚线说明技术资料从哪里来、生产结果可以保存到哪里。</p>
 <figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 842" width="1080" height="842" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" role="img">

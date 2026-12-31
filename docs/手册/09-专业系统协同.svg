@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 910" width="1040" height="910" role="img" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-weight="700" text-anchor="middle" fill="#edb49d">
+<title>专业系统协同：从客户订单到设备档案</title>
+<desc>CRM 与 ERP 交换客户和订单信息，PLM 向 ERP 和 MES 提供设计依据。ERP 下达工单并接收报工，WMS 协调库存与领料，QMS 返回检验结果，MES 将实装记录传给设备档案与售后系统。</desc>
+<defs><marker id="collabArrow" markerWidth="14" markerHeight="14" refX="10" refY="7" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M4 1L10 7L4 13" fill="none" stroke="#c6c3bf" stroke-width="1.6"/></marker></defs>
+<rect width="1040" height="910" fill="#2d2c2b"/>
+<g fill="none" stroke="#aba8a4" stroke-width="1.6" marker-end="url(#collabArrow)">
+<path d="M368 121V231Q368 241 378 241H481Q491 241 491 251V263" marker-start="url(#collabArrow)"/>
+<path d="M743 112V132Q743 142 733 142H593Q583 142 583 152V263"/>
+<path d="M851 112V511"/>
+<path d="M491 370V381Q491 391 481 391H128Q118 391 118 401V790" marker-start="url(#collabArrow)"/>
+<path d="M583 370V480Q583 490 593 490H747Q757 490 757 500V511" marker-start="url(#collabArrow)"/>
+<path d="M216 790V650Q216 640 226 640H723Q733 640 733 630V619" marker-start="url(#collabArrow)"/>
+<path d="M804 610V660Q804 670 794 670H532Q522 670 522 680V790"/>
+<path d="M874 619V790" marker-start="url(#collabArrow)"/>
+</g>
+<rect x="225" y="22" width="286" height="90" rx="24" fill="#351f17" stroke="#59463d" stroke-width="1.5"/><text x="368" y="74" font-size="21">CRM 客户关系管理</text>
+<rect x="635" y="22" width="324" height="90" rx="24" fill="#351f17" stroke="#59463d" stroke-width="1.5"/><text x="797" y="74" font-size="21">PLM 产品生命周期管理</text>
+<rect x="399" y="271" width="276" height="90" rx="24" fill="#351f17" stroke="#59463d" stroke-width="1.5"/><text x="537" y="323" font-size="21">ERP 企业资源计划</text>
+<rect x="663" y="520" width="282" height="90" rx="24" fill="#351f17" stroke="#59463d" stroke-width="1.5"/><text x="804" y="572" font-size="21">MES 制造执行系统</text>
+<rect x="22" y="799" width="292" height="90" rx="24" fill="#351f17" stroke="#59463d" stroke-width="1.5"/><text x="168" y="851" font-size="21">WMS 仓储管理系统</text>
+<rect x="373" y="799" width="298" height="90" rx="24" fill="#351f17" stroke="#59463d" stroke-width="1.5"/><text x="522" y="851" font-size="21">设备档案与售后系统</text>
+<rect x="731" y="799" width="286" height="90" rx="24" fill="#351f17" stroke="#59463d" stroke-width="1.5"/><text x="874" y="851" font-size="21">QMS 质量管理系统</text>
+<rect x="300" y="171" width="136" height="40" rx="20" fill="#2d2c2b" stroke="#82b5ff" stroke-width="1.5"/><text x="368" y="198" font-size="18">客户、订单</text>
+<rect x="465" y="171" width="236" height="40" rx="20" fill="#2d2c2b" stroke="#82b5ff" stroke-width="1.5"/><text x="583" y="198" font-size="18">物料、BOM、工程变更</text>
+<rect x="734" y="296" width="234" height="40" rx="20" fill="#2d2c2b" stroke="#82b5ff" stroke-width="1.5"/><text x="851" y="323" font-size="18">图纸、工艺、技术要求</text>
+<rect x="443" y="421" width="280" height="40" rx="20" fill="#2d2c2b" stroke="#82b5ff" stroke-width="1.5"/><text x="583" y="448" font-size="18">生产工单、实际用料、报工</text>
+<rect x="39" y="545" width="158" height="40" rx="20" fill="#2d2c2b" stroke="#82b5ff" stroke-width="1.5"/><text x="118" y="572" font-size="18">库存、出入库</text>
+<rect x="147" y="699" width="138" height="40" rx="20" fill="#2d2c2b" stroke="#82b5ff" stroke-width="1.5"/><text x="216" y="726" font-size="18">备料、领料</text>
+<rect x="463" y="699" width="118" height="40" rx="20" fill="#2d2c2b" stroke="#82b5ff" stroke-width="1.5"/><text x="522" y="726" font-size="18">出厂实装</text>
+<rect x="765" y="699" width="218" height="40" rx="20" fill="#2d2c2b" stroke="#82b5ff" stroke-width="1.5"/><text x="874" y="726" font-size="18">检验任务、质量结果</text>
+</svg>
