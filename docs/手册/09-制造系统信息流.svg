@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="592" viewBox="0 0 1080 592" role="img" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-weight="700" text-anchor="middle" fill="#edb49d">
+<title>ERP、PLM、MES 与生产现场的信息流</title>
+<desc>ERP 下达生产任务并接收 MES 报工。PLM 提供技术依据。MES 与 SCADA 交换生产指令和现场数据，SCADA 通过 PLC 控制生产设备并采集运行数据。</desc>
+<defs><marker id="flowtip" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M3 1L8 5L3 9" stroke="#c2bebb" fill="none" stroke-width="1.5"/></marker></defs>
+<rect width="1080" height="592" fill="#2d2c2b"/>
+<g stroke="#aba8a4" stroke-width="1.45" fill="none" marker-end="url(#flowtip)">
+<path d="M269 91V107Q269 117 259 117H130Q120 117 120 127V232Q120 242 130 242H277Q287 242 287 252V263"/>
+<path d="M346 268V96"/>
+<path d="M609 91V232Q609 242 599 242H415Q405 242 405 252V263"/>
+<path d="M306 343V358Q306 368 296 368H234Q224 368 224 378V466Q224 476 234 476H673Q683 476 683 486V497"/>
+<path d="M737 502V461Q737 451 727 451H395Q385 451 385 441V348"/>
+<path d="M792 502V253Q792 243 802 243H836Q846 243 846 233V222"/>
+<path d="M934 217V263"/>
+<path d="M934 343V441Q934 451 924 451H857Q847 451 847 461V497"/>
+</g>
+<rect x="191" y="16" width="232" height="75" rx="20" fill="#351f17" stroke="#58463c" stroke-width="1.35"/><text x="307.0" y="59.5" font-size="18">ERP 企业资源计划</text>
+<rect x="473" y="16" width="272" height="75" rx="20" fill="#351f17" stroke="#58463c" stroke-width="1.35"/><text x="609.0" y="59.5" font-size="18">PLM 产品生命周期管理</text>
+<rect x="228" y="268" width="236" height="75" rx="20" fill="#351f17" stroke="#58463c" stroke-width="1.35"/><text x="346.0" y="311.5" font-size="18">MES 制造执行系统</text>
+<rect x="757" y="142" width="266" height="75" rx="20" fill="#351f17" stroke="#58463c" stroke-width="1.35"/><text x="890.0" y="185.5" font-size="18">PLC 可编程逻辑控制器</text>
+<rect x="818" y="268" width="232" height="75" rx="20" fill="#351f17" stroke="#58463c" stroke-width="1.35"/><text x="934.0" y="311.5" font-size="18">生产设备、传感器</text>
+<rect x="627" y="502" width="276" height="75" rx="20" fill="#351f17" stroke="#58463c" stroke-width="1.35"/><text x="765.0" y="545.5" font-size="18">SCADA 数据采集与监控</text>
+<rect x="29" y="162" width="182" height="34" rx="17" fill="#2d2c2b" stroke="#82b5ff" stroke-width="1.35"/><text x="120.0" y="185.0" font-size="16">生产计划、生产工单</text>
+<rect x="231" y="162" width="230" height="34" rx="17" fill="#2d2c2b" stroke="#82b5ff" stroke-width="1.35"/><text x="346.0" y="185.0" font-size="16">完工数量、实际用料、工时</text>
+<rect x="505" y="162" width="208" height="34" rx="17" fill="#2d2c2b" stroke="#82b5ff" stroke-width="1.35"/><text x="609.0" y="185.0" font-size="16">图纸、BOM、工艺要求</text>
+<rect x="132" y="393" width="184" height="34" rx="17" fill="#2d2c2b" stroke="#82b5ff" stroke-width="1.35"/><text x="224.0" y="416.0" font-size="16">生产指令、工艺参数</text>
+<rect x="335" y="393" width="100" height="34" rx="17" fill="#2d2c2b" stroke="#82b5ff" stroke-width="1.35"/><text x="385.0" y="416.0" font-size="16">现场数据</text>
+<rect x="884" y="393" width="100" height="34" rx="17" fill="#2d2c2b" stroke="#82b5ff" stroke-width="1.35"/><text x="934.0" y="416.0" font-size="16">运行数据</text>
+</svg>
