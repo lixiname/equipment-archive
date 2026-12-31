@@ -1,0 +1,217 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>开源方案评审 · 从改图到售后查件</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.8 "Microsoft YaHei",sans-serif;color:#1d3746;margin:0}main{max-width:1040px;margin:auto;padding:28px}
+nav,.row{display:flex;align-items:center;gap:10px}nav{border-bottom:1px solid #c7d6da;padding:12px 0;flex-wrap:wrap;gap:20px}nav strong{margin-right:auto;color:#00665b}
+a{color:#135881;text-underline-offset:4px}h1{font-size:29px;line-height:1.5}h2,h3{margin-top:42px;border-top:2px solid #28605d;padding-top:18px;font-size:22px;color:#065e56}p{margin:13px 0}
+table{width:100%;border-collapse:collapse;font-size:15px;min-width:650px}td,th{text-align:left;vertical-align:top;border-bottom:1px solid #dce5e8;padding:11px 14px}th{background:#eaf2f4}td:first-child{font-weight:bold;width:17%}.scroll{overflow:auto}
+.row{margin:20px 0;align-items:stretch}.row span{background:#f1f5f7;border:1px solid #ccd9df;padding:13px 8px;text-align:center;flex:1;display:grid;align-items:center;border-radius:6px}.row b{align-self:center;color:#617a87}.row span:last-child{background:#e3f4ee;color:#065e56;border-color:#97c9c1}li{padding:6px}
+@media(max-width:730px){main{padding:16px}nav strong{width:100%}h1{font-size:24px}.row{flex-direction:column;gap:0}.row b{transform:rotate(90deg)}}
+@media print{nav{display:none}tr,.row{break-inside:avoid}h2,h3{break-after:avoid}.scroll{overflow:visible}table{min-width:0}}
+</style><main><nav><strong>产品配置与设备档案　/　08</strong><a href="#part0">改图复核</a><a href="#part1">替代授权</a><a href="#part2">首测与复测</a><a href="#part3">配置与齐备</a></nav><h1>08　开源方案评审：从改图到售后查件</h1>
+<p><strong>建议先研究 Keel PLM 的关联复核，再用 InvenTree 和 TurboPLM 检查单机追溯。</strong> 前者能解决当前系统已经存在的判断盲点。后两者是否值得引入，取决于工厂是否允许同一订单行混装、能否把例外落实到设备码。</p>
+<p>本文按《工厂系统开源参考清单》的编号筛选 34 项。核查了清单标为已试用的 5 项，加上 #18 和 #27。证据来自两份源码、两份项目手册和三份官方产品文档，未在本轮部署这些系统。其余 27 项仅按清单分流。项目对照基于 <a href="https://github.com/lixiname/equipment-archive/tree/88ecfc3">88ecfc3</a>，以下均为设计评审与模拟案例。</p>
+<h2>一笔订单，四次判断</h2>
+<p>假设同型号过滤机 10 台，先选 DN25 图纸。客户定稿改为 DN40。生产中申请只对 008 改用 B 品牌电机。007–010 同属测试批 B02，首测不合格，整改后复测合格。半年后，售后收到 009 的报修请求。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>岗位</th>
+<th>现有记录看上去够用</th>
+<th>仍缺哪一条证据</th>
+<th>优先参考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>研发</td>
+<td>已选尺寸图</td>
+<td>选图后客户改了口径，谁核对过新要求？</td>
+<td>Keel PLM</td>
+</tr>
+<tr>
+<td>生产</td>
+<td>已批一台替代</td>
+<td>批准范围是否指定 008？谁实际装了 B？</td>
+<td>TurboPLM、InvenTree</td>
+</tr>
+<tr>
+<td>质量</td>
+<td>B02 最新结果合格</td>
+<td>第一次测了哪些设备、读数多少、为什么复测？</td>
+<td>ERPNext、SmartMOM</td>
+</tr>
+<tr>
+<td>销售与服务</td>
+<td>必填资料已齐</td>
+<td>本人有权查看什么？对 009 能确定到哪一步？</td>
+<td>Akeneo 的完整度思路与本项目权限规则</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="part0">01　图纸还在，依据已经变了</h3>
+<p><strong>原理</strong>　<a href="https://raw.githubusercontent.com/finepointcgi/Keel-PLM/main/docs/manual/14-requirements.md">Keel PLM 需求追溯手册</a>把需求的稳定身份、需求修订和关联上次核对的版本分开。修改需求后，原有关联变为 Suspect，表示需要复核。复核人可以确认原件继续适用，也可以换版。手册说明了对零件、文件和变更的关联，检验项联动需另行设计。</p>
+<div class="row"><span>要求 R1 · DN25</span><b>→</b><span>核对图 01</span><b>→</b><span>要求 R2 · DN40</span><b>→</b><span>原关联待复核</span><b>→</b><span>沿用并说明依据，或改选图 02</span></div>
+<p><strong>本项目的盲点</strong>　<a href="../../apps/api/src/business/commands.ts">更正订购要求</a>会更新要求并留日志。<a href="../../apps/api/src/business/rules.ts">研发缺项判定</a>检查相应用途有没有被选定的文件。若图纸用途仍相同，改完 DN40 后原尺寸图仍能满足“已选”。这是静态代码推断，尚未在真实订单上复现。</p>
+<p><strong>最小改法</strong>　先列出更正要求时已有的文档，请研发确认哪些受影响。对需要复核的关联记录核对依据、人员、时间和结论。普通备注、计划日期的变动不应触发整单复核。不能直接拿订单行写入版本当需求版次，上传照片也会使写入版本递增。</p>
+<p><strong>反例</strong>　客户只改了包装要求。若所有图纸和测试都自动失效，误报会让人习惯一键确认。先用真实改单检查误报范围，再决定是否将待复核设为归档前置条件。</p>
+<h3 id="part1">02　允许替代、确实替代、能够追溯是三件事</h3>
+<p><a href="https://raw.githubusercontent.com/horatiumm-creator/turboplm/main/backend/src/routes/waivers.ts">TurboPLM 的 waivers.ts</a>将对设计偏离的许可与实际差异分开。许可有数量或有效期边界，使用记录关联具体 Build Unit。剩余额度由使用记录推算，写入时在事务中重新检查。可重点读 assertBounded、consumptionRefusal 和 waiverUsage.create。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>对象</th>
+<th>本例的取值</th>
+<th>哪个问题必须由它回答</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>设计或计划</td>
+<td>原定电机 A</td>
+<td>原来应该装什么？</td>
+</tr>
+<tr>
+<td>批准范围</td>
+<td>指定 008，最多 1 台</td>
+<td>009 先来申请能否使用？</td>
+</tr>
+<tr>
+<td>使用记录</td>
+<td>008 使用许可 W1</td>
+<td>哪台消耗了额度？</td>
+</tr>
+<tr>
+<td>装配证据</td>
+<td>008 装入 B，记录料号及经办人</td>
+<td>生产究竟装了什么？</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>清单里最值得实测的一句话</strong>　“只批准 08 号机换件，09 号机不能沿用”。仅有一台额度时，若 009 抢先使用，额度尚未耗尽。已查代码能证明按使用记录追踪具体设备，不能由此认定事前就有设备白名单。要核验指定范围，务必让 009 先申请。</p>
+<p><a href="https://docs.inventree.org/en/stable/manufacturing/allocate/">InvenTree 的 Build Allocation</a>提供了另一半思路。普通耗材可分配到生产工单，可追踪部件则分配到具体产出件。分配与完工安装存在不同状态。落到本项目，只有明确对应单台设备的产出和装配记录，才足以支持单机结论。</p>
+<div class="row"><span>领用 1 台 B 电机</span><b>→</b><span>只知本单领用</span><b>→</b><span>无法断言 009 的电机品牌</span></div><div class="row"><span>008 获批</span><b>→</b><span>008 实装 B 有凭据</span><b>→</b><span>可以确认 008。009 还需本机或已核实的共用配置依据</span></div>
+<p><strong>模型选择</strong>　如果同一行必须同配，保留现有按行实装，发现混装时要求人工核实。若多台共享少量稳定组合，评估实装分组。若必须追查每台电机序列号，才引入部件安装记录。三个层次无需一次全部建设。共用入库照片仍按行保存。</p>
+<h3 id="part2">03　一次复测应当新增什么？</h3>
+<p><a href="https://raw.githubusercontent.com/HoneyMeta/SmartMOM/main/smartmom/qms_ext/sampling.py">SmartMOM 的 sampling.py</a>中，apply_to_record 写入批量、抽样量、接收数 Ac、拒收数 Re 和抽样方案，lot_decided 处理来料检验判定及重复计入防护。这能帮助理解批量与样本量的区别。单凭该文件无法确认车间工序核对和出厂复测是否逐次留档。</p>
+<p><a href="https://docs.frappe.io/erpnext/quality-inspection">ERPNext Quality Inspection</a>把检验模板、判定标准和检验读数分开，支持数值及非数值判定。值得借鉴的是保留每次判定所依据的标准和读数。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>测试批</th>
+<th>次序</th>
+<th>范围（假设）</th>
+<th>压力读数（示意）</th>
+<th>判定</th>
+<th>当前用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B02</td>
+<td>1</td>
+<td>批量 4 台，仅抽 008</td>
+<td>0.28 MPa</td>
+<td>不合格</td>
+<td>保留原始记录和整改原因</td>
+</tr>
+<tr>
+<td>B02</td>
+<td>2</td>
+<td>整改后仍抽 008</td>
+<td>0.32 MPa</td>
+<td>合格</td>
+<td>作为该批最新结论</td>
+</tr>
+</tbody>
+</table></div>
+<p>本例假定下限 0.30 MPa，抽样方案与判定仅用于说明数据关系。009 属于 B02，查询时可以显示所属批次的结论，不能写成“009 实测 0.32 MPa”。</p>
+<p>当前<a href="../../apps/api/src/business/commands.ts">测试命令</a>更新批次结果并递增修订号，日志可知发生过复测。若要重现每次完整读数，建议保留批次身份，按次新增测试记录。每次记录包含依据、受测范围、读数、结论、时间和操作者。批次当前结果由有效记录确定。重复提交同一次采集不能自动算成一次复测。</p>
+<h3 id="part3">04　可复用方案与资料完整度各管一件事</h3>
+<p><a href="https://raw.githubusercontent.com/kishor-desarda/Kosha/main/docs/options-and-variants.md">Kosha 选项与变型手册</a>区分组合约束与物料清单行生效条件。前者解释为什么某种选择不允许，后者决定哪些物料进入结果。基于已发布物料清单保存的订单变型固定当时的组合和清单。手册描述了从变型登记机器的路径。遇到临时换件，还需要工厂独立确认实装。</p>
+<p><strong>建议先学规则检查</strong>　拿 3 个高频冲突做试点，验证允许的组合、被禁组合和永远选不到的候选件。若仅需提示“选法兰必须填标准”，现有类别规则加条件即可。只有业务要求自动选件和算量时才值得维护完整的候选 BOM。</p>
+<p><a href="https://help.akeneo.com/en_US/serenity-take-the-power-over-your-products/187-serenity-follow-your-products-completeness">Akeneo 完整度文档</a>按产品族、渠道与语言环境评价必填内容并列出缺项。文档并非对清单所列社区版逐项验收。把渠道换成接单、生产、售后是本项目的类比设计。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>业务判断</th>
+<th>依据</th>
+<th>故意保留的反例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>资料齐备</td>
+<td>适用的必填项是否已记录</td>
+<td>图纸已选但待复核</td>
+</tr>
+<tr>
+<td>依据有效</td>
+<td>所选资料是否已针对当前要求核对</td>
+<td>图号未变，客户口径已改</td>
+</tr>
+<tr>
+<td>测试合格</td>
+<td>对应批次有效测试结论</td>
+<td>读数齐全仍可能不合格</td>
+</tr>
+<tr>
+<td>允许查看</td>
+<td>当前岗位、文件用途和授权范围</td>
+<td>入库实拍齐全，销售依然无权读取</td>
+</tr>
+</tbody>
+</table></div>
+<p>四个判断分别呈现。先改善缺项提示，再根据工厂制度决定哪些是阻断条件。不要把它们合并成一个百分比。</p>
+<h2>先做哪三个对照试验？</h2>
+<ol>
+<li><strong>改口径，保留旧图。</strong> 在未归档样单上确认图纸，再改口径。记录研发能否看到影响，试着只改计划日期作为对照。若经常漏核，优先做关联复核。</li>
+<li><strong>让 009 先用 008 的特批。</strong> 再测试两个请求并发使用最后一个名额、批准后未安装、已安装后撤销许可。分别核对授权、额度和历史装配，不允许撤销抹去实装事实。</li>
+<li><strong>只抽 008，却查询 009。</strong> 批量 4 台，首测失败后复测通过。让售后分别查询两台，检查能否区分批次结论与单机读数，并回查首测。若工厂确有逐次留证要求，优先补测试记录。</li>
+</ol>
+<p><strong>决定是否开发的依据</strong>　请用近期改图单、临时替代单、复测单各一份，核对当事人实际留了哪些证据。若原始凭据只到订单行，系统应明确标注查询粒度。没有采集到的单机事实，不能靠新增关系推断。</p>
+<h2>其余项目如何分流？</h2>
+<p>下表是清单的后续阅读索引。编号沿用原附件，未逐项验证产品能力或许可。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>后续出现的业务问题</th>
+<th>对应清单编号</th>
+<th>优先验证</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>发布图、换版、历史配置与 CAD</td>
+<td>06–10</td>
+<td>同一图纸换版后能否按原设备找回旧版</td>
+</tr>
+<tr>
+<td>批量导入、料号和选项冲突</td>
+<td>11–13</td>
+<td>错行隔离、同名异件、冲突解释</td>
+</tr>
+<tr>
+<td>临时码、离线作业、领料与返工</td>
+<td>14–17、19–21</td>
+<td>日期、批号和设备码能否支持真实追溯</td>
+</tr>
+<tr>
+<td>量具、采集异常、首件和抽样</td>
+<td>22–26</td>
+<td>测试中断是否会被误计为产品不合格</td>
+</tr>
+<tr>
+<td>预览、纸档、文件权限</td>
+<td>28–31</td>
+<td>有权在线查看能否与下载原件分开控制</td>
+</tr>
+<tr>
+<td>另有使用条件的候选</td>
+<td>32–34</td>
+<td>先明确拟使用的模块和部署方式，再查授权原文</td>
+</tr>
+</tbody>
+</table></div>
+<p>本轮没有引入第三方代码或改变业务流程。引用 main 分支的内容可能随上游更新，进入选型或开发前应固定评估版本并复验。</p>
+<p><a href="README.md">回到手册</a> · <a href="07-业界建模图解.html">07 业界建模图解</a> · <a href="03-领域模型与版本.md">03 领域模型与版本</a></p></main></html>
